@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WARSTWA — akademia Photoshopa i digital paintingu</title>
+  <meta name="description" content="Naucz się Photoshopa od podstaw do zaawansowanych projektów: retusz, maski, fotomontaż, color grading i digital painting. Praktyczne lekcje po polsku.">
+  <meta name="theme-color" content="#08090d">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2308090d'/%3E%3Crect x='12' y='30' width='24' height='24' rx='5' fill='%235b7cfa' stroke='%23f4f2ed' stroke-width='2'/%3E%3Crect x='20' y='22' width='24' height='24' rx='5' fill='%239a7bff' stroke='%23f4f2ed' stroke-width='2'/%3E%3Crect x='28' y='14' width='24' height='24' rx='5' fill='%237ee0c3' stroke='%23f4f2ed' stroke-width='2'/%3E%3C/svg%3E">
+</head>
+<body>
+
+  <nav class="site-nav" id="siteNav">
+    <div class="wrap">
+      <a href="index.html" class="logo" aria-label="WARSTWA — strona główna">
+        <span class="logo-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>WARSTWA<small>akademia obrazu</small></span>
+      </a>
+      <div class="nav-links">
+        <a href="#sciezki">Ścieżki</a>
+        <a href="#program">Program</a>
+        <a href="#metoda">Metoda</a>
+        <a href="#painting">Digital painting</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="nav-actions">
+        <a href="platform.html" class="btn btn--ghost btn--sm">Wejdź do platformy</a>
+        <a href="platform.html#/dashboard" class="btn btn--primary btn--sm">Zacznij naukę <span data-icon="arrowRight"></span></a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <div class="eyebrow">Akademia obrazu cyfrowego · po polsku</div>
+        <h1>Od pierwszego piksela do <em>portfolio.</em></h1>
+        <p>Photoshop od absolutnych podstaw po zaawansowany retusz, fotomontaż i color grading. A jeśli chcesz malować — pełna ścieżka digital paintingu, od wartości po gotowy concept art.</p>
+        <div class="hero-actions">
+          <a href="platform.html#/dashboard" class="btn btn--primary">Zacznij za darmo <span data-icon="arrowRight"></span></a>
+          <a href="#program" class="btn btn--ghost">Zobacz program</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>9</strong><span>kursów</span></div>
+          <div><strong>37</strong><span>lekcji</span></div>
+          <div><strong>4</strong><span>narzędzia praktyki</span></div>
+          <div><strong>100%</strong><span>po polsku</span></div>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-frame art-frame--back"></div>
+        <div class="art-frame art-frame--mid"></div>
+        <div class="art-canvas">
+          <svg class="scene" viewBox="0 0 720 520" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#0a1124"/>
+                <stop offset="0.36" stop-color="#35284d"/>
+                <stop offset="0.64" stop-color="#944d57"/>
+                <stop offset="0.85" stop-color="#db875f"/>
+                <stop offset="1" stop-color="#f6b87f"/>
+              </linearGradient>
+              <radialGradient id="sunGlow" cx="0.5" cy="0.5" r="0.5">
+                <stop offset="0" stop-color="#fff2d2" stop-opacity="0.95"/>
+                <stop offset="0.08" stop-color="#ffd9a8" stop-opacity="0.8"/>
+                <stop offset="0.4" stop-color="#ff9c70" stop-opacity="0.22"/>
+                <stop offset="1" stop-color="#ff7a5a" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#63465a"/>
+                <stop offset="0.25" stop-color="#3a2f47"/>
+                <stop offset="1" stop-color="#0d111c"/>
+              </linearGradient>
+              <linearGradient id="fore" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#0d1119"/>
+                <stop offset="1" stop-color="#05070c"/>
+              </linearGradient>
+              <linearGradient id="strokeWarm" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#ffb37a" stop-opacity="0"/>
+                <stop offset="0.5" stop-color="#ffb37a" stop-opacity="0.5"/>
+                <stop offset="1" stop-color="#ffb37a" stop-opacity="0"/>
+              </linearGradient>
+              <filter id="soft"><feGaussianBlur stdDeviation="10"/></filter>
+              <filter id="soft2"><feGaussianBlur stdDeviation="3"/></filter>
+            </defs>
+
+            <rect width="720" height="520" fill="url(#sky)"/>
+            <g fill="#ffffff">
+              <circle cx="90" cy="60" r="1.2" opacity="0.6"/>
+              <circle cx="160" cy="110" r="0.9" opacity="0.4"/>
+              <circle cx="250" cy="48" r="1.4" opacity="0.7"/>
+              <circle cx="330" cy="90" r="0.8" opacity="0.35"/>
+              <circle cx="410" cy="40" r="1.1" opacity="0.5"/>
+              <circle cx="520" cy="75" r="1.5" opacity="0.65"/>
+              <circle cx="600" cy="120" r="0.9" opacity="0.4"/>
+              <circle cx="665" cy="55" r="1.2" opacity="0.55"/>
+              <circle cx="200" cy="160" r="0.8" opacity="0.3"/>
+              <circle cx="560" cy="170" r="1" opacity="0.35"/>
+            </g>
+
+            <circle cx="468" cy="288" r="170" fill="url(#sunGlow)"/>
+            <circle cx="468" cy="288" r="22" fill="#ffefd0"/>
+            <circle cx="468" cy="288" r="22" fill="#ffe3b0" opacity="0.9" filter="url(#soft2)"/>
+
+            <path d="M0 330 L62 292 L128 318 L196 270 L268 312 L342 282 L414 322 L492 286 L566 320 L640 292 L720 324 L720 340 L0 340 Z" fill="#4b4767" opacity="0.55" filter="url(#soft2)"/>
+            <path d="M0 354 L74 320 L148 344 L220 298 L300 342 L382 306 L460 346 L540 314 L618 344 L720 310 L720 520 L0 520 Z" fill="#2c3350"/>
+            <path d="M0 372 L88 340 L168 366 L246 330 L332 370 L418 336 L506 372 L588 342 L668 368 L720 344 L720 520 L0 520 Z" fill="#1a2236"/>
+            <path d="M0 390 L96 364 L188 388 L274 358 L368 392 L458 362 L552 392 L640 364 L720 386 L720 520 L0 520 Z" fill="#101725"/>
+
+            <rect y="342" width="720" height="178" fill="url(#lake)"/>
+            <path d="M438 342 L500 342 L540 520 L392 520 Z" fill="#e59a70" opacity="0.22" filter="url(#soft)"/>
+            <g stroke="#ffd0a4" stroke-linecap="round" opacity="0.4">
+              <path d="M430 372 H512" stroke-width="2" opacity="0.5"/>
+              <path d="M446 400 H502" stroke-width="1.5" opacity="0.35"/>
+              <path d="M420 436 H520" stroke-width="2" opacity="0.28"/>
+              <path d="M450 472 H500" stroke-width="1" opacity="0.24"/>
+            </g>
+
+            <path d="M0 440 Q120 416 220 442 T430 438 T640 448 T720 434 L720 520 L0 520 Z" fill="url(#fore)"/>
+            <g stroke="#04060b" stroke-linecap="round" fill="none">
+              <path d="M120 438 L118 390" stroke-width="2.5"/>
+              <path d="M118 404 L102 396 M118 412 L134 402" stroke-width="1.5"/>
+              <path d="M168 432 L166 392" stroke-width="2"/>
+              <path d="M166 404 L152 398" stroke-width="1.2"/>
+              <path d="M600 438 L602 386" stroke-width="2.5"/>
+              <path d="M602 400 L618 392 M602 410 L586 400" stroke-width="1.5"/>
+            </g>
+
+            <g stroke="#0a0d16" stroke-width="1.6" fill="none" opacity="0.85">
+              <path d="M320 156 q5 -6 10 0 q5 -6 10 0"/>
+              <path d="M356 138 q4 -5 8 0 q4 -5 8 0"/>
+              <path d="M292 190 q3.5 -4.5 7 0 q3.5 -4.5 7 0"/>
+            </g>
+
+            <g opacity="0.5" filter="url(#soft2)">
+              <path d="M52 250 C150 210 250 268 352 226" stroke="url(#strokeWarm)" stroke-width="18" fill="none" stroke-linecap="round"/>
+              <path d="M420 430 C500 400 580 432 680 404" stroke="#7ee0c3" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.22"/>
+            </g>
+          </svg>
+
+          <div class="canvas-top">
+            <span class="zoom">100%</span>
+            <span class="canvas-doc">dolina_swiatla.psd</span>
+          </div>
+
+          <div class="tool-rail">
+            <span data-icon="mouse"></span>
+            <span class="is-active" data-icon="brush"></span>
+            <span data-icon="penTool"></span>
+            <span data-icon="type"></span>
+            <span data-icon="hand"></span>
+          </div>
+
+          <div class="layers-panel">
+            <header><span>Warstwy</span><i>Normal</i></header>
+            <div class="layer-row"><span class="eye"></span><span class="thumb" style="background:linear-gradient(135deg,#ffd9a8,#ff8f6b)"></span><span class="name">Światło</span><span class="mode">Screen</span></div>
+            <div class="layer-row"><span class="eye"></span><span class="thumb" style="background:linear-gradient(135deg,#cfe9df,#5a8f8a)"></span><span class="name">Mgła</span><span class="mode">Overlay</span></div>
+            <div class="layer-row is-active"><span class="eye"></span><span class="thumb" style="background:linear-gradient(135deg,#4b4767,#1a2236)"></span><span class="name">Góry</span><span class="mode">Normal</span></div>
+            <div class="layer-row"><span class="eye"></span><span class="thumb" style="background:linear-gradient(135deg,#944d57,#f6b87f)"></span><span class="name">Niebo</span><span class="mode">Normal</span></div>
+            <div class="layer-row"><span class="eye"></span><span class="thumb" style="background:radial-gradient(circle,#ffefd0,#db875f)"></span><span class="name">Słońce</span><span class="mode">Normal</span></div>
+            <footer><span>6 warstw</span><span>100%</span></footer>
+          </div>
+
+          <div class="brush-cursor"></div>
+        </div>
+        <div class="art-note"><span class="dot"></span><span><strong>37 lekcji</strong> · praktyka od pierwszej minuty</span></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span><b>Warstwy</b> · Maski · Selektywne korekty · Curves · Dodge &amp; Burn · Fotomontaż · Color grading · <b>Digital painting</b> · Value · Światło · Materia · Concept art · Portfolio ·</span>
+      <span><b>Warstwy</b> · Maski · Selektywne korekty · Curves · Dodge &amp; Burn · Fotomontaż · Color grading · <b>Digital painting</b> · Value · Światło · Materia · Concept art · Portfolio ·</span>
+    </div>
+  </div>
+
+  <section class="section" id="sciezki">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow" style="margin-bottom:20px">Dwie ścieżki</div>
+          <h2>Jeden warsztat. Dwie <em>drogi.</em></h2>
+        </div>
+        <p>Możesz iść ścieżką Photoshopa, digital paintingu — albo obiema. Fundamenty są wspólne: myślenie obrazem.</p>
+      </div>
+      <div class="paths-grid" id="pathsGrid"></div>
+    </div>
+  </section>
+
+  <section class="section" id="program" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow" style="margin-bottom:20px">Program</div>
+          <h2>Dziewięć kursów. <em>Zero lania wody.</em></h2>
+        </div>
+        <p>Każda lekcja kończy się konkretnym ćwiczeniem. Wiedza, którą od razu wykorzystasz w swoim pliku.</p>
+      </div>
+      <div class="course-grid" id="courseGrid"></div>
+    </div>
+  </section>
+
+  <section class="section method-section" id="metoda">
+    <div class="wrap">
+      <div class="method-grid">
+        <div class="method-copy">
+          <div class="eyebrow">Metoda</div>
+          <h2>Uczysz się <em>robieniem,</em> nie oglądaniem.</h2>
+          <p>Zamiast godzin teorii dostajesz krótką dawkę wiedzy, interaktywną piaskownicę i zadanie do wykonania. Postęp zapisuje się automatycznie.</p>
+          <div class="method-steps">
+            <div class="method-step">
+              <div class="step-num">01</div>
+              <div><h4>Czytasz zwięźle</h4><p>Każda lekcja to jedna konkretna umiejętność, skróty i typowe błędy. Bez historii Photoshopa.</p></div>
+            </div>
+            <div class="method-step">
+              <div class="step-num">02</div>
+              <div><h4>Testujesz w piaskownicy</h4><p>Tryby mieszania, poziomy, harmonia kolorów i pędzel — narzędzia, które tłumaczą teorię ruchem.</p></div>
+            </div>
+            <div class="method-step">
+              <div class="step-num">03</div>
+              <div><h4>Robisz swój projekt</h4><p>Każda lekcja ma ćwiczenie. Każdy kurs — quiz i gotowy efekt, który możesz pokazać.</p></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-panel" id="trybDemo">
+          <div class="demo-head">
+            <div class="demo-title"><span class="dot"></span> Piaskownica · tryby mieszania</div>
+            <div class="demo-badge">żywa demonstracja</div>
+          </div>
+          <div data-tool="blend"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="painting">
+    <div class="wrap">
+      <div class="painting-panel">
+        <div class="painting-copy">
+          <div class="eyebrow" style="margin-bottom:0">Ścieżka 02</div>
+          <h2>Digital painting.<br>Od <em>wartości</em> do światła.</h2>
+          <p>Nie uczymy kopiowania cudzych pędzli. Uczymy języka malarza: wartości, formy, koloru i światła. Od pierwszego studium martwej natury po scenę fantasy, którą możesz włożyć do portfolio.</p>
+          <div class="painting-tags">
+            <span>Wartość i forma</span>
+            <span>Światło kinowe</span>
+            <span>Materiały</span>
+            <span>Anatomia</span>
+            <span>Concept art</span>
+          </div>
+          <a href="platform.html#/path/painting" class="btn btn--primary">Wejdź w ścieżkę malowania <span data-icon="arrowRight"></span></a>
+        </div>
+        <div class="painting-visual">
+          <svg viewBox="0 0 640 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="pvBg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#2a1b32"/>
+                <stop offset="0.5" stop-color="#1a1424"/>
+                <stop offset="1" stop-color="#0b0b10"/>
+              </linearGradient>
+              <radialGradient id="pvGlow" cx="0.5" cy="0.5" r="0.5">
+                <stop offset="0" stop-color="#ffb37a" stop-opacity="0.55"/>
+                <stop offset="1" stop-color="#ffb37a" stop-opacity="0"/>
+              </radialGradient>
+              <filter id="pvBlur"><feGaussianBlur stdDeviation="16"/></filter>
+              <filter id="pvBlur6"><feGaussianBlur stdDeviation="6"/></filter>
+            </defs>
+            <rect width="640" height="620" fill="url(#pvBg)"/>
+            <circle cx="430" cy="220" r="190" fill="url(#pvGlow)"/>
+            <circle cx="430" cy="220" r="54" fill="#ffd7a6" filter="url(#pvBlur6)" opacity="0.9"/>
+            <path d="M0 460 Q160 390 300 440 T640 400 L640 620 L0 620 Z" fill="#171225"/>
+            <path d="M0 520 Q140 460 280 510 T640 470 L640 620 L0 620 Z" fill="#0c0a12"/>
+            <g stroke-linecap="round" fill="none" filter="url(#pvBlur)">
+              <path d="M60 380 C150 320 240 350 300 300" stroke="#ff9d73" stroke-width="46" opacity="0.5"/>
+              <path d="M300 300 C380 240 430 280 520 210" stroke="#ffcf9a" stroke-width="30" opacity="0.4"/>
+              <path d="M120 470 C220 420 300 460 380 410" stroke="#9a7bff" stroke-width="34" opacity="0.35"/>
+              <path d="M400 500 C470 450 540 470 620 420" stroke="#7ee0c3" stroke-width="22" opacity="0.28"/>
+            </g>
+            <g stroke-linecap="round" fill="none" opacity="0.75">
+              <path d="M80 330 C180 270 260 320 340 248" stroke="#ffcf9a" stroke-width="2" opacity="0.5"/>
+              <path d="M240 430 C330 380 420 420 520 350" stroke="#f4f2ed" stroke-width="1.5" opacity="0.25"/>
+            </g>
+            <g fill="#f4f2ed">
+              <circle cx="150" cy="170" r="1.4" opacity="0.5"/>
+              <circle cx="210" cy="120" r="1" opacity="0.4"/>
+              <circle cx="560" cy="150" r="1.6" opacity="0.55"/>
+              <circle cx="500" cy="80" r="1" opacity="0.35"/>
+              <circle cx="100" cy="250" r="1" opacity="0.3"/>
+            </g>
+            <g stroke="#ffcf9a" stroke-width="2" fill="none" opacity="0.5">
+              <path d="M180 210 q8 -10 16 0 q8 -10 16 0"/>
+              <path d="M230 185 q6 -8 12 0 q6 -8 12 0"/>
+            </g>
+          </svg>
+          <div class="palette-float" aria-label="Paleta kursu digital painting">
+            <span>Paleta</span>
+            <button class="sw" style="background:#ffb37a" data-hex="#ffb37a" aria-label="Kopiuj #ffb37a"></button>
+            <button class="sw" style="background:#ffd08a" data-hex="#ffd08a" aria-label="Kopiuj #ffd08a"></button>
+            <button class="sw" style="background:#9a7bff" data-hex="#9a7bff" aria-label="Kopiuj #9a7bff"></button>
+            <button class="sw" style="background:#7ee0c3" data-hex="#7ee0c3" aria-label="Kopiuj #7ee0c3"></button>
+            <button class="sw" style="background:#f4f2ed" data-hex="#f4f2ed" aria-label="Kopiuj #f4f2ed"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" style="padding-top:0">
+    <div class="wrap">
+      <div class="faq-grid">
+        <div class="faq-intro">
+          <div class="eyebrow">FAQ</div>
+          <h2>Zanim <em>zaczniemy.</em></h2>
+          <p>Najczęstsze pytania osób, które chcą uczyć się świadomie, a nie kolekcjonować tutoriale.</p>
+        </div>
+        <div class="faq-list">
+          <details open>
+            <summary>Czy kurs jest dla zupełnie początkujących? <span class="plus"></span></summary>
+            <p>Tak. Ścieżka Photoshopa startuje od interfejsu, dokumentu i pierwszej warstwy. Nie zakładamy żadnej wcześniejszej wiedzy. Jeśli znasz podstawy, możesz zacząć od kursu masek lub retuszu.</p>
+          </details>
+          <details>
+            <summary>Czy potrzebuję tabletu? <span class="plus"></span></summary>
+            <p>Do Photoshopa wystarczy mysz i klawiatura. Do digital paintingu tablet graficzny zmienia bardzo dużo — wystarczy najprostszy model z naciskiem, np. klasy budżetowe. Ćwiczenia teoretyczne wykonasz również bez niego.</p>
+          </details>
+          <details>
+            <summary>Czy muszę mieć Photoshopa? <span class="plus"></span></summary>
+            <p>Do pełnej praktyki — tak, najlepiej w aktualnej wersji (abonament lub wersja próbna). Koncepcje masek, warstw, koloru i światła przenoszą się też na inne programy, ale skróty i nazwy dotyczą Photoshopa.</p>
+          </details>
+          <details>
+            <summary>Ile czasu zajmie cała ścieżka? <span class="plus"></span></summary>
+            <p>Łącznie to około 20 godzin lekcji i drugie tyle praktyki. W tempie jednej lekcji dziennie — miesiąc do solidnych podstaw, dwa do poziomu zaawansowanego. Tempo zależy od Ciebie; platforma pamięta postęp.</p>
+          </details>
+          <details>
+            <summary>Czy dostanę certyfikat? <span class="plus"></span></summary>
+            <p>Platforma zapisuje ukończone lekcje, wyniki quizów, poziom XP i odznaki. To wersja demonstracyjna — generowanie certyfikatów PDF nie jest częścią tego wydania.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="final-cta">
+    <div class="wrap">
+      <div class="cta-panel">
+        <div>
+          <h2>Otwórz nowy plik.<br>I <em>zacznij.</em></h2>
+          <p>Bez rejestracji, bez karty. Postęp zapisuje się w Twojej przeglądarce, a każdą lekcję możesz wrócić w dowolnym momencie.</p>
+        </div>
+        <div class="cta-actions">
+          <a href="platform.html#/dashboard" class="btn btn--primary">Przejdź do platformy <span data-icon="arrowRight"></span></a>
+          <a href="#sciezki" class="btn btn--ghost">Najpierw program</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <span class="logo-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span>WARSTWA<small>akademia obrazu</small></span>
+          </a>
+          <p>Niezbędnik warsztatowy dla osób, które myślą obrazem. Photoshop i digital painting bez zbędnych ozdobników.</p>
+        </div>
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h5>Platforma</h5>
+            <a href="platform.html#/dashboard">Panel nauki</a>
+            <a href="platform.html#/courses">Katalog kursów</a>
+            <a href="platform.html#/practice">Piaskownica</a>
+            <a href="platform.html#/badges">Odznaki</a>
+          </div>
+          <div class="footer-col">
+            <h5>Ścieżki</h5>
+            <a href="platform.html#/path/photoshop">Photoshop</a>
+            <a href="platform.html#/path/painting">Digital painting</a>
+            <a href="platform.html#/course/fundamenty">Fundamenty</a>
+            <a href="platform.html#/course/malowanie">Malowanie</a>
+          </div>
+          <div class="footer-col">
+            <h5>Informacje</h5>
+            <a href="#faq">FAQ</a>
+            <a href="#metoda">Metoda</a>
+            <a href="README.md">Dokumentacja</a>
+            <a href="platform.html#/dashboard">Zacznij naukę</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 WARSTWA · akademia obrazu cyfrowego</div>
+        <div class="made"><span></span> Wersja demonstracyjna — postęp zapisuje się lokalnie w przeglądarce</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/courses-ps.js"></script>
+  <script src="assets/js/courses-paint.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/tools.js"></script>
+  <script src="assets/js/landing.js"></script>
+</body>
+</html>
