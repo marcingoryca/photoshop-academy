@@ -2,7 +2,9 @@ FULL AI GENERATED PLATFORM at the moment!
 
 Use with extreme caution and at own risk
 
-Now in Polish only
+Now in Polish and English (PL / EN language switch)
+
+**Polski** | [English](README.en.md)
 
 # WARSTWA — akademia obrazu cyfrowego
 
@@ -51,13 +53,25 @@ photoshop-academy/
         ├── data.js         # ścieżki, odznaki, poziomy, helpery treści, WD.c()
         ├── courses-ps.js   # kursy 1–5 (Photoshop)
         ├── courses-paint.js# kursy 6–9 (Digital Painting)
+        ├── data/
+        │   └── en/
+        │       ├── data.en.js           # ścieżki i odznaki (EN)
+        │       ├── courses-ps.en.js     # kursy 1–5 (EN)
+        │       └── courses-paint.en.js  # kursy 6–9 (EN)
+        ├── i18n.js         # PL / EN: translacje interfejsu, WL(), zmiana języka
         ├── icons.js        # biblioteka ikon SVG: WI(name)
         ├── tools.js        # interaktywne narzędzia canvas: WarstwaTools.mount()
         ├── landing.js      # renderowanie strony głównej
         └── platform.js     # SPA: router, widoki, postęp, quizy, notatki
 ```
 
-Kolejność skryptów ma znaczenie: `data.js` → kursy → `icons.js` → `tools.js` / `landing.js` / `platform.js`.
+Kolejność skryptów ma znaczenie: `data.js` → kursy PL → `data/en/*` → `i18n.js` → `icons.js` → `tools.js` / `landing.js` / `platform.js`.
+
+## Język (PL / EN)
+
+- Przełącznik `PL | EN` znajduje się w nagłówku strony głównej i na górnym pasku platformy.
+- Wybór języka zapisuje się w `localStorage` pod kluczem **`warstwa-lang`**; można też wymusić język parametrem `?lang=en` lub `?lang=pl`.
+- Treści kursów EN są w `assets/js/data/en/` i ładują się z `window.WIZJA_LANG = "en"`; `data.js` kieruje je do `WARSTWA_DATA.enCourses` / `enPaths` / `enAchievements`, a `i18n.js` podmienia aktywne zestawy danych i tłumaczy statyczny interfejs.
 
 ## Postęp i dane
 
@@ -105,4 +119,4 @@ Nowy kurs musi mieć unikalne `id` lekcji (np. `f-01`, `p-01`), cztery pytania q
 
 - To wersja demonstracyjna — nie generuje certyfikatów PDF i nie ma kont użytkowników.
 - Wszystkie grafiki są tworzone proceduralnie (SVG/CSS/canvas), więc projekt nie wymaga plików obrazów.
-- Interfejs i treść są po polsku; pliki zapisane w UTF-8.
+- Interfejs i treść są dostępne po polsku i angielsku; pliki zapisane w UTF-8.

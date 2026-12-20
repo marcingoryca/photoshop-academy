@@ -3,6 +3,7 @@
    ============================================================ */
 (function () {
   const D = window.WARSTWA_DATA;
+  const L = window.WL || ((pl) => pl);
   const lessonsLabel = window.WD.lessonsLabel;
   const coursesLabel = window.WD.coursesLabel;
   const questionsLabel = window.WD.questionsLabel;
@@ -29,19 +30,19 @@
   D.paths.forEach((path) => { pathById[path.id] = path; });
 
   const LEVELS = [
-    { min: 0, name: "Nowicjusz" },
-    { min: 200, name: "Adept" },
-    { min: 500, name: "Praktyk" },
-    { min: 900, name: "Rzemieślnik" },
-    { min: 1400, name: "Artysta" },
-    { min: 1900, name: "Mistrz" }
+    { min: 0, name: L("Nowicjusz", "Novice") },
+    { min: 200, name: L("Adept", "Adept") },
+    { min: 500, name: L("Praktyk", "Practitioner") },
+    { min: 900, name: L("Rzemieślnik", "Craftsman") },
+    { min: 1400, name: L("Artysta", "Artist") },
+    { min: 1900, name: L("Mistrz", "Master") }
   ];
 
   const DEMO_TITLES = {
-    blend: "tryby mieszania",
-    levels: "poziomy",
-    color: "harmonia kolorów",
-    brush: "pędzel cyfrowy"
+    blend: L("tryby mieszania", "blend modes"),
+    levels: L("poziomy", "levels"),
+    color: L("harmonia kolorów", "color harmony"),
+    brush: L("pędzel cyfrowy", "digital brush")
   };
 
   /* ---------- stan ---------- */
@@ -219,7 +220,7 @@
     if (prof) {
       prof.innerHTML =
         '<span class="avatar">W</span>' +
-        '<span class="who"><strong>Artysta</strong><span>' + lvl.name + " · " + xp + ' XP</span></span>' +
+        '<span class="who"><strong>' + L("Artysta", "Artist") + '</strong><span>' + lvl.name + " · " + xp + ' XP</span></span>' +
         '<span class="lvl">LVL ' + (lvl.index + 1) + "</span>";
     }
   }
@@ -249,10 +250,10 @@
     const afterLevel = levelInfo(computeXP());
     const fresh = D.achievements.filter((a) => afterAch.has(a.id) && !beforeAch.has(a.id));
     fresh.forEach((a, i) => {
-      setTimeout(() => toast("Odznaka: <strong>" + a.title + "</strong>"), 350 + i * 250);
+      setTimeout(() => toast(L("Odznaka: ", "Badge: ") + "<strong>" + a.title + "</strong>"), 350 + i * 250);
     });
     if (afterLevel.index > beforeLevel) {
-      setTimeout(() => toast("Nowy poziom: <strong>" + afterLevel.name + "</strong>"), 200);
+      setTimeout(() => toast(L("Nowy poziom: ", "New level: ") + "<strong>" + afterLevel.name + "</strong>"), 200);
     }
   }
 
@@ -284,11 +285,11 @@
           '<div class="course-meta">' +
             "<span>" + WI("book") + lessonsLabel(course.lessonOrder.length) + "</span>" +
             "<span>" + WI("clock") + course.hours + " h</span>" +
-            '<span class="course-go">Otwórz ' + WI("arrowRight") + "</span>" +
+            '<span class="course-go">' + L("Otwórz", "Open") + ' ' + WI("arrowRight") + "</span>" +
           "</div>" +
         "</div>" +
         (withProgress
-          ? '<div class="card-progress"><div class="cp-top"><span>Postęp</span><span>' + stats.done + "/" + stats.total + " · " + stats.pct + '%</span></div><div class="progress"><span style="width:' + stats.pct + '%"></span></div></div>'
+          ? '<div class="card-progress"><div class="cp-top"><span>' + L("Postęp", "Progress") + "</span><span>" + stats.done + "/" + stats.total + " · " + stats.pct + '%</span></div><div class="progress"><span style="width:' + stats.pct + '%"></span></div></div>'
           : "") +
       "</a>"
     );
@@ -300,7 +301,7 @@
      DASHBOARD
      ============================================================ */
   function renderDashboard() {
-    setCrumbs([{ label: "Panel nauki" }]);
+    setCrumbs([{ label: L("Panel nauki", "Learning panel") }]);
     const xp = computeXP();
     const lvl = levelInfo(xp);
     const streak = calcStreak();
@@ -316,7 +317,7 @@
     const isTargetDone = isDone(target.id);
 
     const hour = new Date().getHours();
-    const greeting = hour < 12 ? "Dzień dobry" : hour < 18 ? "Dobry dzień" : "Dobry wieczór";
+    const greeting = hour < 12 ? L("Dzień dobry", "Good morning") : hour < 18 ? L("Dobry dzień", "Good afternoon") : L("Dobry wieczór", "Good evening");
 
     const nextInCourses = [];
     D.courses.forEach((c) => {
@@ -342,15 +343,15 @@
     viewEl.innerHTML =
       '<div class="page-head">' +
         '<div>' +
-          '<div class="eyebrow" style="margin-bottom:14px">Twoja pracownia</div>' +
-          "<h1>" + greeting + ', <em>Artysto.</em></h1>' +
+          '<div class="eyebrow" style="margin-bottom:14px">' + L("Twoja pracownia", "Your workshop") + '</div>' +
+          "<h1>" + greeting + ', <em>' + L("Artysto.", "artist.") + '</em></h1>' +
           '<p>' + (doneCount === 0
-            ? "Zaczynasz od zera — dokładnie tak, jak trzeba. Pierwsza lekcja czeka poniżej."
-            : "Masz " + doneCount + " z " + allLessons.length + " lekcji za sobą. Warsztat nabiera kształtu.") + "</p>" +
+            ? L("Zaczynasz od zera — dokładnie tak, jak trzeba. Pierwsza lekcja czeka poniżej.", "You start from zero — exactly as it should be. Your first lesson is waiting below.")
+            : L("Masz ", "You have ") + doneCount + L(" z ", " of ") + allLessons.length + L(" lekcji za sobą. Warsztat nabiera kształtu.", " lessons behind you. Your workshop is taking shape.")) + "</p>" +
         "</div>" +
         '<div class="head-actions">' +
-          '<a class="btn btn--ghost" href="#/courses">Katalog kursów</a>' +
-          '<a class="btn btn--primary" href="#/practice">Do piaskownicy ' + WI("arrowRight") + "</a>" +
+          '<a class="btn btn--ghost" href="#/courses">' + L("Katalog kursów", "Course catalog") + '</a>' +
+          '<a class="btn btn--primary" href="#/practice">' + L("Do piaskownicy", "To the sandbox") + ' ' + WI("arrowRight") + "</a>" +
         "</div>" +
       "</div>" +
 
@@ -359,7 +360,7 @@
           '<div class="continue-card" style="--a:' + targetCourse.palette[0] + ";--b:" + targetCourse.palette[1] + '">' +
             '<div class="cc-art"></div>' +
             '<div class="cc-num">' + courseNumber(targetCourse) + "</div>" +
-            '<div class="cc-top"><span class="chip">' + (isTargetDone ? "Powtórka" : "Kontynuuj naukę") + "</span><span class=\"chip\">" + targetCourse.level + "</span></div>" +
+            '<div class="cc-top"><span class="chip">' + (isTargetDone ? L("Powtórka", "Review") : L("Kontynuuj naukę", "Continue learning")) + "</span><span class=\"chip\">" + targetCourse.level + "</span></div>" +
             "<h2>" + target.title + "</h2>" +
             "<p>" + target.summary + "</p>" +
             '<div class="continue-foot">' +
@@ -367,19 +368,19 @@
                 '<div class="lbl"><span>' + targetCourse.title + "</span><span>" + targetStats.pct + "%</span></div>" +
                 '<div class="progress"><span style="width:' + targetStats.pct + '%"></span></div>' +
               "</div>" +
-              '<a class="btn btn--primary btn--sm" href="#/lesson/' + target.id + '">' + (isTargetDone ? "Powtórz lekcję" : "Otwórz lekcję") + " " + WI("play") + "</a>" +
+              '<a class="btn btn--primary btn--sm" href="#/lesson/' + target.id + '">' + (isTargetDone ? L("Powtórz lekcję", "Review lesson") : L("Otwórz lekcję", "Open lesson")) + " " + WI("play") + "</a>" +
             "</div>" +
           "</div>" +
 
           '<div class="stat-row">' +
             '<div class="stat-card"><div class="stat-top">' + WI("spark") + "<span>XP</span></div><strong>" + xp + "</strong><small>" + lvl.name + "</small></div>" +
-            '<div class="stat-card"><div class="stat-top">' + WI("flame") + "<span>Seria</span></div><strong>" + streak + "</strong><small>" + (streak === 1 ? "dzień z rzędu" : "dni z rzędu") + "</small></div>" +
-            '<div class="stat-card"><div class="stat-top">' + WI("book") + "<span>Lekcje</span></div><strong>" + doneCount + "/" + allLessons.length + "</strong><small>ukończone</small></div>" +
-            '<div class="stat-card"><div class="stat-top">' + WI("award") + "<span>Kursy</span></div><strong>" + cc + "/" + D.courses.length + "</strong><small>zaliczone</small></div>" +
+            '<div class="stat-card"><div class="stat-top">' + WI("flame") + "<span>" + L("Seria", "Streak") + "</span></div><strong>" + streak + "</strong><small>" + (streak === 1 ? L("dzień z rzędu", "day in a row") : L("dni z rzędu", "days in a row")) + "</small></div>" +
+            '<div class="stat-card"><div class="stat-top">' + WI("book") + "<span>" + L("Lekcje", "Lessons") + "</span></div><strong>" + doneCount + "/" + allLessons.length + "</strong><small>" + L("ukończone", "completed") + "</small></div>" +
+            '<div class="stat-card"><div class="stat-top">' + WI("award") + "<span>" + L("Kursy", "Courses") + "</span></div><strong>" + cc + "/" + D.courses.length + "</strong><small>" + L("zaliczone", "passed") + "</small></div>" +
           "</div>" +
 
           '<div class="panel">' +
-            '<div class="panel-head"><h3>Polecane dalej</h3><a class="panel-link" href="#/courses">Cały katalog ' + WI("arrowRight") + "</a></div>" +
+            '<div class="panel-head"><h3>' + L("Polecane dalej", "Recommended next") + '</h3><a class="panel-link" href="#/courses">' + L("Cały katalog", "Full catalog") + ' ' + WI("arrowRight") + "</a></div>" +
             '<div class="panel-body"><div class="recommended-list">' +
               (recommended.length
                 ? recommended.map((lesson) => {
@@ -392,7 +393,7 @@
                       "</a>"
                     );
                   }).join("")
-                : '<div class="tool-help" style="padding:12px 0">Wszystkie lekcje ukończone. Czas na powtórki, własne projekty i quizy — wróć do dowolnego kursu.</div>') +
+                : '<div class="tool-help" style="padding:12px 0">' + L("Wszystkie lekcje ukończone. Czas na powtórki, własne projekty i quizy — wróć do dowolnego kursu.", "All lessons completed. Time for review, your own projects and quizzes — go back to any course.") + "</div>") +
             "</div></div>" +
           "</div>" +
         "</div>" +
@@ -407,14 +408,14 @@
                 "</svg>" +
                 '<span class="ring-label">' + (lvl.index + 1) + "</span>" +
               "</div>" +
-              '<div class="level-info"><strong>' + lvl.name + "</strong><span>Poziom " + (lvl.index + 1) + " z " + LEVELS.length + " · " + xp + " XP</span></div>" +
+              '<div class="level-info"><strong>' + lvl.name + "</strong><span>" + L("Poziom ", "Level ") + (lvl.index + 1) + L(" z ", " of ") + LEVELS.length + " · " + xp + " XP</span></div>" +
             "</div>" +
             '<div class="level-bar progress"><span style="width:' + (lvl.progress * 100).toFixed(1) + '%"></span></div>' +
-            '<div class="level-foot"><span>' + (lvl.next ? "Do awansu" : "Maksymalny poziom") + "</span><span>" + (lvl.next ? lvl.toNext + " XP" : "—") + "</span></div>" +
+            '<div class="level-foot"><span>' + (lvl.next ? L("Do awansu", "To next level") : L("Maksymalny poziom", "Maximum level")) + "</span><span>" + (lvl.next ? lvl.toNext + " XP" : "—") + "</span></div>" +
           "</div>" +
 
           '<div class="panel">' +
-            '<div class="panel-head"><h3>Twoje ścieżki</h3><a class="panel-link" href="#/courses">Program</a></div>' +
+            '<div class="panel-head"><h3>' + L("Twoje ścieżki", "Your tracks") + '</h3><a class="panel-link" href="#/courses">' + L("Program", "Curriculum") + "</a></div>" +
             '<div class="panel-body"><div class="path-progress">' +
               D.paths.map((path) => {
                 const ps = pathStats(path);
@@ -423,7 +424,7 @@
                   '<div class="path-progress-item">' +
                     '<div class="pp-top"><span class="pp-title"><span class="pip ' + (path.id === "painting" ? "pip--warm" : "") + '"></span>' + path.title + '</span><span class="pp-pct">' + ps.pct + "%</span></div>" +
                     '<div class="progress"><span style="width:' + ps.pct + '%"></span></div>' +
-                    '<div class="pp-sub"><span>' + ps.done + "/" + ps.total + " lekcji</span>" +
+                    '<div class="pp-sub"><span>' + ps.done + "/" + ps.total + " " + L("lekcji", "lessons") + "</span>" +
                     '<a href="#/course/' + nextCourse.id + '">' + nextCourse.title + " " + WI("arrowRight") + "</a></div>" +
                   "</div>"
                 );
@@ -432,7 +433,7 @@
           "</div>" +
 
           '<div class="panel">' +
-            '<div class="panel-head"><h3>Odznaki</h3><a class="panel-link" href="#/badges">' + unlocked.length + "/" + D.achievements.length + "</a></div>" +
+            '<div class="panel-head"><h3>' + L("Odznaki", "Badges") + '</h3><a class="panel-link" href="#/badges">' + unlocked.length + "/" + D.achievements.length + "</a></div>" +
             '<div class="panel-body"><div class="badge-row">' +
               D.achievements.slice(0, 6).map((a) => (
                 '<span class="badge-mini ' + (isUnlocked(a) ? "is-unlocked" : "") + '" title="' + esc(a.title) + '">' + WI(a.icon) + "</span>"
@@ -468,13 +469,13 @@
     if (!body) return;
     const list = filteredCourses();
     const count = document.getElementById("catCount");
-    if (count) count.textContent = list.length + " / " + D.courses.length + " kursów";
+    if (count) count.textContent = list.length + " / " + D.courses.length + " " + L("kursów", "courses");
 
     if (!list.length) {
       body.innerHTML =
         '<div class="empty-state">' + WI("search") +
-          "<h3>Nic nie znaleziono</h3><p>Spróbuj innego hasła lub zmień filtr poziomu.</p>" +
-          '<button class="btn btn--ghost btn--sm" data-action="clear-filters">Wyczyść filtry</button>' +
+          "<h3>" + L("Nic nie znaleziono", "Nothing found") + "</h3><p>" + L("Spróbuj innego hasła lub zmień filtr poziomu.", "Try another phrase or change the level filter.") + "</p>" +
+          '<button class="btn btn--ghost btn--sm" data-action="clear-filters">' + L("Wyczyść filtry", "Clear filters") + "</button>" +
         "</div>";
       return;
     }
@@ -493,24 +494,24 @@
   }
 
   function renderCatalog() {
-    setCrumbs([{ label: "Katalog kursów" }]);
-    const levels = ["Podstawy", "Średni", "Zaawansowany", "Ekspert"];
+    setCrumbs([{ label: L("Katalog kursów", "Course catalog") }]);
+    const levels = [L("Podstawy", "Basics"), L("Średni", "Intermediate"), L("Zaawansowany", "Advanced"), L("Ekspert", "Expert")];
     viewEl.innerHTML =
       '<div class="page-head">' +
-        "<div><div class=\"eyebrow\" style=\"margin-bottom:14px\">Program</div>" +
-        "<h1>Katalog <em>kursów.</em></h1>" +
-        "<p>Dziewięć kursów w dwóch ścieżkach. Możesz zacząć od fundamentów albo wejść od razu w temat, który jest Ci potrzebny.</p></div>" +
+        "<div><div class=\"eyebrow\" style=\"margin-bottom:14px\">" + L("Program", "Curriculum") + "</div>" +
+        "<h1>" + L("Katalog ", "Course ") + "<em>" + L("kursów.", "catalog.") + "</em></h1>" +
+        "<p>" + L("Dziewięć kursów w dwóch ścieżkach. Możesz zacząć od fundamentów albo wejść od razu w temat, który jest Ci potrzebny.", "Nine courses across two tracks. You can start with the fundamentals or jump straight into the topic you need.") + "</p></div>" +
       "</div>" +
       '<div class="catalog-toolbar">' +
         '<div class="filter-group" data-filter="path">' +
-          '<button class="filter-btn ' + (catalogState.path === "all" ? "is-active" : "") + '" data-path="all">Wszystkie</button>' +
+          '<button class="filter-btn ' + (catalogState.path === "all" ? "is-active" : "") + '" data-path="all">' + L("Wszystkie", "All") + "</button>" +
           D.paths.map((p) => '<button class="filter-btn ' + (catalogState.path === p.id ? "is-active" : "") + '" data-path="' + p.id + '">' + p.title + "</button>").join("") +
         "</div>" +
         '<div class="filter-group">' +
-          '<button class="filter-btn ' + (catalogState.level === "all" ? "is-active" : "") + '" data-level="all">Każdy poziom</button>' +
+          '<button class="filter-btn ' + (catalogState.level === "all" ? "is-active" : "") + '" data-level="all">' + L("Każdy poziom", "Any level") + "</button>" +
           levels.map((lv) => '<button class="filter-btn ' + (catalogState.level === lv ? "is-active" : "") + '" data-level="' + lv + '">' + lv + "</button>").join("") +
         "</div>" +
-        '<input class="catalog-search" type="search" placeholder="Szukaj kursu…" value="' + esc(catalogState.q) + '" aria-label="Szukaj kursu">' +
+        '<input class="catalog-search" type="search" placeholder="' + L("Szukaj kursu…", "Search courses…") + '" value="' + esc(catalogState.q) + '" aria-label="' + L("Szukaj kursu", "Search courses") + '">' +
         '<span class="result-count" id="catCount"></span>' +
       "</div>" +
       '<div id="catalogBody"></div>';
@@ -545,23 +546,23 @@
     if (!path) return renderNotFound();
     const ps = pathStats(path);
     const courses = path.courses.map((id) => courseById[id]).filter(Boolean);
-    setCrumbs([{ label: "Katalog", href: "#/courses" }, { label: path.title }]);
+    setCrumbs([{ label: L("Katalog", "Catalog"), href: "#/courses" }, { label: path.title }]);
     const nextCourse = courses.filter((c) => courseStats(c).done < c.lessonOrder.length)[0] || courses[0];
     const nextLesson = nextCourse.lessonOrder.filter((l) => !isDone(l.id))[0] || nextCourse.lessonOrder[0];
 
     viewEl.innerHTML =
       '<div class="course-hero" style="--a:' + (path.id === "painting" ? "#ffb37a" : "#5b7cfa") + ";--b:" + (path.id === "painting" ? "#9a7bff" : "#7ee0c3") + '">' +
         '<div class="ch-eyebrow"><span class="chip">' + path.label + '</span><span class="chip chip--level">' + coursesLabel(courses.length) + "</span></div>" +
-        "<h1>" + path.title + ' <em style="font-style:italic;color:var(--warm)">— ścieżka</em></h1>' +
+        "<h1>" + path.title + ' <em style="font-style:italic;color:var(--warm)">' + L("— ścieżka", "— track") + "</em></h1>" +
         "<p>" + path.description + "</p>" +
-        '<div class="ch-meta"><span>' + WI("book") + lessonsLabel(ps.total) + '</span><span>' + WI("clock") + " ok. " + Math.round(courses.reduce((s, c) => s + c.hours, 0)) + ' h</span><span>' + WI("target") + ps.pct + "% ukończone</span></div>" +
-        '<div class="ch-actions"><a class="btn btn--primary" href="#/lesson/' + nextLesson.id + '">' + (ps.done ? "Kontynuuj ścieżkę" : "Zacznij ścieżkę") + " " + WI("arrowRight") + '</a><a class="btn btn--ghost" href="#/courses">Wszystkie kursy</a></div>' +
+        '<div class="ch-meta"><span>' + WI("book") + lessonsLabel(ps.total) + '</span><span>' + WI("clock") + L(" ok. ", " approx. ") + Math.round(courses.reduce((s, c) => s + c.hours, 0)) + ' h</span><span>' + WI("target") + ps.pct + L("% ukończone", "% completed") + "</span></div>" +
+        '<div class="ch-actions"><a class="btn btn--primary" href="#/lesson/' + nextLesson.id + '">' + (ps.done ? L("Kontynuuj ścieżkę", "Continue track") : L("Zacznij ścieżkę", "Start track")) + " " + WI("arrowRight") + '</a><a class="btn btn--ghost" href="#/courses">' + L("Wszystkie kursy", "All courses") + "</a></div>" +
       "</div>" +
       '<div class="outcomes-grid">' +
-        '<div class="outcome">' + WI("check") + "<span>" + ps.done + " z " + ps.total + " lekcji ukończonych</span></div>" +
-        '<div class="outcome">' + WI("check") + "<span>Następny krok: " + nextCourse.title + "</span></div>" +
+        '<div class="outcome">' + WI("check") + "<span>" + ps.done + L(" z ", " of ") + ps.total + L(" lekcji ukończonych", " lessons completed") + "</span></div>" +
+        '<div class="outcome">' + WI("check") + "<span>" + L("Następny krok: ", "Next step: ") + nextCourse.title + "</span></div>" +
       "</div>" +
-      '<div class="catalog-section-head" style="margin-top:30px"><span class="pip ' + (path.id === "painting" ? "pip--warm" : "") + '"></span><h2>Kursy w ścieżce</h2><span class="line"></span></div>' +
+      '<div class="catalog-section-head" style="margin-top:30px"><span class="pip ' + (path.id === "painting" ? "pip--warm" : "") + '"></span><h2>' + L("Kursy w ścieżce", "Courses in this track") + '</h2><span class="line"></span></div>' +
       '<div class="course-grid">' + courses.map((c) => courseCard(c, true)).join("") + "</div>";
   }
 
@@ -575,17 +576,17 @@
     const best = state.quizzes[course.id];
     const path = pathById[course.path];
     const nextLesson = course.lessonOrder.filter((l) => !isDone(l.id))[0] || course.lessonOrder[0];
-    setCrumbs([{ label: "Katalog", href: "#/courses" }, { label: course.title }]);
+    setCrumbs([{ label: L("Katalog", "Catalog"), href: "#/courses" }, { label: course.title }]);
     document.title = course.title + " — WARSTWA";
 
     viewEl.innerHTML =
       '<div class="course-hero" style="--a:' + course.palette[0] + ";--b:" + course.palette[1] + '">' +
-        '<div class="course-status"><div class="cs-num"><strong>' + stats.pct + '%</strong>' + stats.done + " / " + stats.total + " lekcji" + '</div><div class="progress" style="width:120px"><span style="width:' + stats.pct + '%"></span></div></div>' +
+        '<div class="course-status"><div class="cs-num"><strong>' + stats.pct + '%</strong>' + stats.done + " / " + stats.total + " " + L("lekcji", "lessons") + '</div><div class="progress" style="width:120px"><span style="width:' + stats.pct + '%"></span></div></div>' +
         '<div class="ch-eyebrow"><span class="chip">' + path.title + '</span><span class="chip chip--level">' + course.level + '</span><span class="chip">' + lessonsLabel(course.lessonOrder.length) + "</span></div>" +
         "<h1>" + course.title + "</h1>" +
         "<p>" + course.description + "</p>" +
         '<div class="ch-meta"><span>' + WI("clock") + " " + course.hours + " h</span><span>" + WI("book") + " " + lessonsLabel(course.lessonOrder.length) + '</span><span>' + WI("spark") + " " + course.lessonOrder.reduce((s, l) => s + l.xp, 0) + ' XP</span></div>' +
-        '<div class="ch-actions"><a class="btn btn--primary" href="#/lesson/' + nextLesson.id + '">' + (stats.done === 0 ? "Zacznij kurs" : stats.done === stats.total ? "Powtórz kurs" : "Kontynuuj kurs") + " " + WI("arrowRight") + '</a><a class="btn btn--ghost" href="#/quiz/' + course.id + '">' + (best ? "Popraw quiz" : "Rozwiąż quiz") + "</a></div>" +
+        '<div class="ch-actions"><a class="btn btn--primary" href="#/lesson/' + nextLesson.id + '">' + (stats.done === 0 ? L("Zacznij kurs", "Start course") : stats.done === stats.total ? L("Powtórz kurs", "Review course") : L("Kontynuuj kurs", "Continue course")) + " " + WI("arrowRight") + '</a><a class="btn btn--ghost" href="#/quiz/' + course.id + '">' + (best ? L("Popraw quiz", "Retake quiz") : L("Rozwiąż quiz", "Take quiz")) + "</a></div>" +
       "</div>" +
 
       '<div class="outcomes-grid">' +
@@ -601,11 +602,11 @@
               const current = state.lastLesson === lesson.id;
               return (
                 '<div class="lesson-row ' + (done ? "is-done " : "") + (current ? "is-current" : "") + '">' +
-                  '<button class="lesson-check ' + (done ? "is-done" : "") + '" data-action="toggle-lesson" data-lesson="' + lesson.id + '" aria-label="' + (done ? "Oznacz jako nieukończoną" : "Oznacz jako ukończoną") + '">' + WI("check") + "</button>" +
+                  '<button class="lesson-check ' + (done ? "is-done" : "") + '" data-action="toggle-lesson" data-lesson="' + lesson.id + '" aria-label="' + (done ? L("Oznacz jako nieukończoną", "Mark as not completed") : L("Oznacz jako ukończoną", "Mark as completed")) + '">' + WI("check") + "</button>" +
                   '<span class="lr-num">' + pad2(li + 1) + "</span>" +
                   '<a class="lr-title" href="#/lesson/' + lesson.id + '"><strong>' + lesson.title + "</strong><span>" + lesson.summary + "</span></a>" +
                   '<span class="lr-time">' + lesson.minutes + " min</span>" +
-                  '<a class="lr-play" href="#/lesson/' + lesson.id + '" aria-label="Otwórz lekcję">' + WI("play") + "</a>" +
+                  '<a class="lr-play" href="#/lesson/' + lesson.id + '" aria-label="' + L("Otwórz lekcję", "Open lesson") + '">' + WI("play") + "</a>" +
                 "</div>"
               );
             }).join("") +
@@ -615,8 +616,8 @@
 
       '<div class="quiz-banner">' +
         '<div class="qb-icon">' + WI("target") + "</div>" +
-        '<div class="qb-info"><strong>' + course.quiz.title + "</strong><span>" + questionsLabel(course.quiz.questions.length) + " · sprawdź, co zostało w głowie" + (best ? ' · <span class="qb-score">najlepszy wynik ' + best.correct + "/" + best.total + "</span>" : "") + "</span></div>" +
-        '<a class="btn btn--ghost btn--sm" href="#/quiz/' + course.id + '">' + (best ? "Popraw wynik" : "Zacznij quiz") + " " + WI("arrowRight") + "</a>" +
+        '<div class="qb-info"><strong>' + course.quiz.title + "</strong><span>" + questionsLabel(course.quiz.questions.length) + " · " + L("sprawdź, co zostało w głowie", "check what stuck with you") + (best ? ' · <span class="qb-score">' + L("najlepszy wynik ", "best score ") + best.correct + "/" + best.total + "</span>" : "") + "</span></div>" +
+        '<a class="btn btn--ghost btn--sm" href="#/quiz/' + course.id + '">' + (best ? L("Popraw wynik", "Improve score") : L("Zacznij quiz", "Start quiz")) + " " + WI("arrowRight") + "</a>" +
       "</div>";
   }
 
@@ -648,8 +649,8 @@
       case "steps":
         return '<ol class="step-list">' + b.items.map((i) => "<li>" + i + "</li>").join("") + "</ol>";
       case "tip": return callout("tip", "bulb", b.title || "Pro tip", b.text);
-      case "warn": return callout("warn", "alert", "Częsty błąd", b.text);
-      case "note": return callout("note", "info", b.title || "Warto wiedzieć", b.text);
+      case "warn": return callout("warn", "alert", L("Częsty błąd", "Common mistake"), b.text);
+      case "note": return callout("note", "info", b.title || L("Warto wiedzieć", "Good to know"), b.text);
       case "keys":
         return '<div class="shortcut-table">' + b.items.map((item) => (
           '<div class="shortcut-row"><span>' + item[1] + '</span><div class="keys">' + renderKeys(item[0]) + "</div></div>"
@@ -657,11 +658,11 @@
       case "quote":
         return "<blockquote>" + b.text + (b.author ? "<cite>" + b.author + "</cite>" : "") + "</blockquote>";
       case "demo":
-        return '<div class="lesson-demo"><div class="ld-head"><span class="dot"></span> Piaskownica · ' + (DEMO_TITLES[b.id] || "narzędzie") + '</div><div data-tool="' + b.id + '"></div></div>';
+        return '<div class="lesson-demo"><div class="ld-head"><span class="dot"></span> ' + L("Piaskownica · ", "Sandbox · ") + (DEMO_TITLES[b.id] || L("narzędzie", "tool")) + '</div><div data-tool="' + b.id + '"></div></div>';
       case "exercise":
         return (
           '<div class="exercise-box">' +
-            '<div class="ex-top"><span class="ex-badge">Ćwiczenie</span><span class="ex-badge" style="color:var(--warm);border-color:rgba(255,179,122,.3)">praktyka</span></div>' +
+            '<div class="ex-top"><span class="ex-badge">' + L("Ćwiczenie", "Exercise") + '</span><span class="ex-badge" style="color:var(--warm);border-color:rgba(255,179,122,.3)">' + L("praktyka", "practice") + '</span></div>' +
             "<h3>" + b.title + "</h3>" +
             "<p>" + b.text + "</p>" +
             '<ul class="exercise-list">' + b.checklist.map((c) => '<li><span class="box"></span><span>' + c + "</span></li>").join("") + "</ul>" +
@@ -693,7 +694,7 @@
     }
 
     setCrumbs([
-      { label: "Katalog", href: "#/courses" },
+      { label: L("Katalog", "Catalog"), href: "#/courses" },
       { label: course.title, href: "#/course/" + course.id },
       { label: lesson.title }
     ]);
@@ -702,7 +703,7 @@
     viewEl.innerHTML =
       '<div class="lesson-shell">' +
         '<div class="lesson-main">' +
-          '<div class="lesson-crumbs"><a href="#/courses">Katalog</a><span>/</span><a href="#/course/' + course.id + '">' + course.title + "</a><span>/</span><span>" + moduleTitle + "</span></div>" +
+          '<div class="lesson-crumbs"><a href="#/courses">' + L("Katalog", "Catalog") + '</a><span>/</span><a href="#/course/' + course.id + '">' + course.title + "</a><span>/</span><span>" + moduleTitle + "</span></div>" +
           '<div class="lesson-header">' +
             "<h1>" + lesson.title + "</h1>" +
             '<p class="lesson-sub">' + lesson.summary + "</p>" +
@@ -711,16 +712,16 @@
           '<div class="lesson-body">' + lesson.blocks.map(renderBlock).join("") + "</div>" +
           '<div class="lesson-footer">' +
             '<div class="lesson-nav">' +
-              (prev ? '<a href="#/lesson/' + prev.id + '">' + WI("arrowLeft") + " Poprzednia</a>" : "") +
-              (next ? '<a href="#/lesson/' + next.id + '">Następna ' + WI("arrowRight") + "</a>" : "") +
+              (prev ? '<a href="#/lesson/' + prev.id + '">' + WI("arrowLeft") + " " + L("Poprzednia", "Previous") + "</a>" : "") +
+              (next ? '<a href="#/lesson/' + next.id + '">' + L("Następna", "Next") + " " + WI("arrowRight") + "</a>" : "") +
             "</div>" +
-            '<button class="btn btn--primary complete-btn ' + (done ? "is-done" : "") + '" data-action="toggle-lesson" data-lesson="' + lesson.id + '">' + (done ? WI("check") + " Ukończona" : "Oznacz jako ukończoną") + "</button>" +
+            '<button class="btn btn--primary complete-btn ' + (done ? "is-done" : "") + '" data-action="toggle-lesson" data-lesson="' + lesson.id + '">' + (done ? WI("check") + " " + L("Ukończona", "Completed") : L("Oznacz jako ukończoną", "Mark as completed")) + "</button>" +
           "</div>" +
         "</div>" +
 
         '<aside class="lesson-aside">' +
           '<div class="aside-card">' +
-            '<div class="ac-head"><span>Kurs</span><strong>' + stats.done + "/" + stats.total + "</strong></div>" +
+            '<div class="ac-head"><span>' + L("Kurs", "Course") + "</span><strong>" + stats.done + "/" + stats.total + "</strong></div>" +
             '<div class="aside-lessons">' +
               course.lessonOrder.map((l, i) => (
                 '<a class="aside-lesson ' + (l.id === lesson.id ? "is-active " : "") + ' ' + (isDone(l.id) ? "is-done" : "") + '" href="#/lesson/' + l.id + '">' +
@@ -730,9 +731,9 @@
             "</div>" +
           "</div>" +
           '<div class="aside-card notes-card">' +
-            '<div class="ac-head"><span>Twoje notatki</span><strong>lokalnie</strong></div>' +
-            '<textarea data-role="notes" placeholder="Zapisuj skróty, ustawienia, własne wnioski…">' + esc(state.notes[lesson.id] || "") + "</textarea>" +
-            '<div class="notes-status"><span>Zapis automatyczny</span><span class="saved" data-role="saved">Zapisano</span></div>' +
+            '<div class="ac-head"><span>' + L("Twoje notatki", "Your notes") + "</span><strong>" + L("lokalnie", "local") + "</strong></div>" +
+            '<textarea data-role="notes" placeholder="' + L("Zapisuj skróty, ustawienia, własne wnioski…", "Save shortcuts, settings, your own conclusions…") + '">' + esc(state.notes[lesson.id] || "") + "</textarea>" +
+            '<div class="notes-status"><span>' + L("Zapis automatyczny", "Autosave") + '</span><span class="saved" data-role="saved">' + L("Zapisano", "Saved") + "</span></div>" +
           "</div>" +
         "</aside>" +
       "</div>";
@@ -767,10 +768,10 @@
   let lastQuizAttempt = null;
 
   function quizResultLabel(pct) {
-    if (pct === 100) return "Bezbłędnie. Ten materiał masz w palcach.";
-    if (pct >= 75) return "Dobra robota. Zostało kilka drobnych luk.";
-    if (pct >= 50) return "Podstawa jest. Wróć do tematów, które sprawiły trudność.";
-    return "Spokojnie — to dopiero początek. Przeczytaj lekcje jeszcze raz i spróbuj ponownie.";
+    if (pct === 100) return L("Bezbłędnie. Ten materiał masz w palcach.", "Flawless. You know this material inside out.");
+    if (pct >= 75) return L("Dobra robota. Zostało kilka drobnych luk.", "Good job. A few small gaps remain.");
+    if (pct >= 50) return L("Podstawa jest. Wróć do tematów, które sprawiły trudność.", "The basics are there. Revisit the topics that gave you trouble.");
+    return L("Spokojnie — to dopiero początek. Przeczytaj lekcje jeszcze raz i spróbuj ponownie.", "Easy — this is just the beginning. Read the lessons again and try once more.");
   }
 
   function renderQuiz(param) {
@@ -779,7 +780,7 @@
     const quiz = course.quiz;
     const answered = lastQuizAttempt && lastQuizAttempt.courseId === course.id;
     setCrumbs([
-      { label: "Katalog", href: "#/courses" },
+      { label: L("Katalog", "Catalog"), href: "#/courses" },
       { label: course.title, href: "#/course/" + course.id },
       { label: "Quiz" }
     ]);
@@ -794,23 +795,23 @@
 
       viewEl.innerHTML =
         '<div class="quiz-shell">' +
-          '<div class="lesson-crumbs"><a href="#/course/' + course.id + '">' + course.title + '</a><span>/</span><span>Wynik quizu</span></div>' +
+          '<div class="lesson-crumbs"><a href="#/course/' + course.id + '">' + course.title + '</a><span>/</span><span>' + L("Wynik quizu", "Quiz result") + "</span></div>" +
           '<div class="quiz-result">' +
             '<div class="eyebrow" style="justify-content:center;margin-bottom:18px">' + quiz.title + "</div>" +
             '<div class="qr-score">' + correct + "<span>/" + quiz.questions.length + "</span></div>" +
-            "<h2>" + (pct >= 75 ? "Mocny wynik." : pct >= 50 ? "Jest dobrze." : "Jeszcze raz.") + "</h2>" +
-            "<p>" + quizResultLabel(pct) + " Najlepszy wynik: " + (best ? best.correct + "/" + best.total : correct + "/" + quiz.questions.length) + " · +" + correct * 15 + " XP w tej próbie.</p>" +
+            "<h2>" + (pct >= 75 ? L("Mocny wynik.", "Strong result.") : pct >= 50 ? L("Jest dobrze.", "Doing fine.") : L("Jeszcze raz.", "One more time.")) + "</h2>" +
+            "<p>" + quizResultLabel(pct) + L(" Najlepszy wynik: ", " Best score: ") + (best ? best.correct + "/" + best.total : correct + "/" + quiz.questions.length) + " · +" + correct * 15 + L(" XP w tej próbie.", " XP in this attempt.") + "</p>" +
             '<div class="qr-actions">' +
-              '<button class="btn btn--primary" data-action="quiz-retry">Spróbuj ponownie</button>' +
-              '<a class="btn btn--ghost" href="#/course/' + course.id + '">Wróć do kursu</a>' +
+              '<button class="btn btn--primary" data-action="quiz-retry">' + L("Spróbuj ponownie", "Try again") + "</button>" +
+              '<a class="btn btn--ghost" href="#/course/' + course.id + '">' + L("Wróć do kursu", "Back to course") + "</a>" +
             "</div>" +
           "</div>" +
-          '<div style="margin-top:28px"><div class="catalog-section-head"><h2>Przegląd odpowiedzi</h2><span class="line"></span><span class="n">' + correct + " / " + quiz.questions.length + "</span></div>" +
+          '<div style="margin-top:28px"><div class="catalog-section-head"><h2>' + L("Przegląd odpowiedzi", "Answer review") + '</h2><span class="line"></span><span class="n">' + correct + " / " + quiz.questions.length + "</span></div>" +
             quiz.questions.map((q, qi) => {
               const chosen = answers[qi];
               return (
                 '<div class="quiz-question">' +
-                  '<div class="qq-num">Pytanie ' + pad2(qi + 1) + " · " + (chosen === q.answer ? '<span style="color:var(--mint)">poprawna</span>' : '<span style="color:var(--red)">błędna</span>') + "</div>" +
+                  '<div class="qq-num">' + L("Pytanie ", "Question ") + pad2(qi + 1) + " · " + (chosen === q.answer ? '<span style="color:var(--mint)">' + L("poprawna", "correct") + '</span>' : '<span style="color:var(--red)">' + L("błędna", "wrong") + '</span>') + "</div>" +
                   "<h3>" + q.q + "</h3>" +
                   '<div class="quiz-options">' +
                     q.options.map((opt, oi) => {
@@ -820,7 +821,7 @@
                       return '<div class="quiz-option ' + cls + '"><span class="qo-mark">' + String.fromCharCode(65 + oi) + "</span><span>" + opt + "</span></div>";
                     }).join("") +
                   "</div>" +
-                  '<div class="quiz-explain"><strong>Dlaczego:</strong> ' + q.explain + "</div>" +
+                  '<div class="quiz-explain"><strong>' + L("Dlaczego:", "Why:") + '</strong> ' + q.explain + "</div>" +
                 "</div>"
               );
             }).join("") +
@@ -833,15 +834,15 @@
       '<div class="quiz-shell">' +
         '<div class="lesson-crumbs"><a href="#/course/' + course.id + '">' + course.title + '</a><span>/</span><span>Quiz</span></div>' +
         '<div class="page-head" style="margin-bottom:20px">' +
-          '<div><div class="eyebrow" style="margin-bottom:12px">Sprawdzenie wiedzy</div>' +
+          '<div><div class="eyebrow" style="margin-bottom:12px">' + L("Sprawdzenie wiedzy", "Knowledge check") + '</div>' +
           "<h1>" + quiz.title + "</h1>" +
-          "<p>" + questionsLabel(quiz.questions.length) + " · jedna poprawna odpowiedź · bez limitu czasu. Możesz wracać do quizu wielokrotnie.</p></div>" +
+          "<p>" + questionsLabel(quiz.questions.length) + L(" · jedna poprawna odpowiedź · bez limitu czasu. Możesz wracać do quizu wielokrotnie.", " · one correct answer · no time limit. You can retake the quiz as many times as you like.") + "</p></div>" +
         "</div>" +
         '<div class="quiz-progress-bar"><span data-role="qbar" style="width:0%"></span></div>' +
         '<form id="quizForm" data-course="' + course.id + '">' +
           quiz.questions.map((q, qi) => (
             '<div class="quiz-question">' +
-              '<div class="qq-num">Pytanie ' + pad2(qi + 1) + " z " + pad2(quiz.questions.length) + "</div>" +
+              '<div class="qq-num">' + L("Pytanie ", "Question ") + pad2(qi + 1) + L(" z ", " of ") + pad2(quiz.questions.length) + "</div>" +
               "<h3>" + q.q + "</h3>" +
               '<div class="quiz-options">' +
                 q.options.map((opt, oi) => (
@@ -851,8 +852,8 @@
             "</div>"
           )).join("") +
           '<div class="quiz-actions">' +
-            '<span class="qa-count" data-role="qcount">0 / ' + quiz.questions.length + " odpowiedzi</span>" +
-            '<button type="submit" class="btn btn--primary">Sprawdź odpowiedzi ' + WI("arrowRight") + "</button>" +
+            '<span class="qa-count" data-role="qcount">0 / ' + quiz.questions.length + " " + L("odpowiedzi", "answers") + "</span>" +
+            '<button type="submit" class="btn btn--primary">' + L("Sprawdź odpowiedzi", "Check answers") + " " + WI("arrowRight") + "</button>" +
           "</div>" +
         "</form>" +
       "</div>";
@@ -863,7 +864,7 @@
     form.addEventListener("change", () => {
       const n = quiz.questions.filter((_, i) => form.querySelector('input[name="q' + i + '"]:checked')).length;
       bar.style.width = Math.round((n / quiz.questions.length) * 100) + "%";
-      count.textContent = n + " / " + quiz.questions.length + " odpowiedzi";
+      count.textContent = n + " / " + quiz.questions.length + " " + L("odpowiedzi", "answers");
     });
 
     form.addEventListener("submit", (e) => {
@@ -875,7 +876,7 @@
       });
       const missing = answers.indexOf(null);
       if (missing !== -1) {
-        toast("Odpowiedz na wszystkie pytania.");
+        toast(L("Odpowiedz na wszystkie pytania.", "Answer all the questions."));
         const target = form.querySelectorAll(".quiz-question")[missing];
         if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
         return;
@@ -895,7 +896,7 @@
       saveState();
       updateChrome();
       celebrate(beforeAch, beforeLvl);
-      toast("Quiz ukończony · +" + correct * 15 + " XP");
+      toast(L("Quiz ukończony · +", "Quiz completed · +") + correct * 15 + " XP");
       lastQuizAttempt = { courseId: course.id, answers: answers };
       renderQuiz(course.id);
       window.scrollTo(0, 0);
@@ -908,58 +909,58 @@
   const PRACTICE = {
     blend: {
       icon: "layers",
-      label: "Tryby mieszania",
-      stage: "warstwy · compositing",
-      title: "Jak warstwa wchodzi w relację z tłem",
+      label: L("Tryby mieszania", "Blend modes"),
+      stage: L("warstwy · compositing", "layers · compositing"),
+      title: L("Jak warstwa wchodzi w relację z tłem", "How a layer interacts with what is below"),
       how: [
-        "Normal kładzie kolor na wierzchu. Multiply zagęszcza cienie, Screen rozjaśnia.",
-        "Overlay i Soft Light wzmacniają kontrast — to najczęściej używane tryby do światła.",
-        "Krycie decyduje o sile. Tryb bez krycia to dopiero połowa decyzji."
+        L("Normal kładzie kolor na wierzchu. Multiply zagęszcza cienie, Screen rozjaśnia.", "Normal places color on top. Multiply deepens shadows, Screen brightens."),
+        L("Overlay i Soft Light wzmacniają kontrast — to najczęściej używane tryby do światła.", "Overlay and Soft Light boost contrast — the most commonly used lighting modes."),
+        L("Krycie decyduje o sile. Tryb bez krycia to dopiero połowa decyzji.", "Opacity decides the strength. A blend mode without opacity is only half the decision.")
       ],
-      use: "W praktyce: cień na Multiply, mgła na Screen, światło na Overlay lub Soft Light. Zanim dodasz nową warstwę, sprawdź, czy istniejąca nie potrzebuje po prostu innego trybu.",
-      challenge: "Ustaw Overlay i 60% krycia. Potem zejdź do 25%. Zauważ, jak zmienia się nie tylko jasność, ale i kontrast sceny.",
+      use: L("W praktyce: cień na Multiply, mgła na Screen, światło na Overlay lub Soft Light. Zanim dodasz nową warstwę, sprawdź, czy istniejąca nie potrzebuje po prostu innego trybu.", "In practice: shadows on Multiply, fog on Screen, light on Overlay or Soft Light. Before adding a new layer, check whether the existing one simply needs a different mode."),
+      challenge: L("Ustaw Overlay i 60% krycia. Potem zejdź do 25%. Zauważ, jak zmienia się nie tylko jasność, ale i kontrast sceny.", "Set Overlay at 60% opacity. Then drop to 25%. Notice how not just brightness changes, but the contrast of the scene."),
       lesson: "f-03"
     },
     levels: {
       icon: "sun",
-      label: "Poziomy",
-      stage: "tonacja · histogram",
-      title: "Rozciąganie zakresu tonalnego",
+      label: L("Poziomy", "Levels"),
+      stage: L("tonacja · histogram", "tonality · histogram"),
+      title: L("Rozciąganie zakresu tonalnego", "Stretching the tonal range"),
       how: [
-        "Czarny punkt decyduje, które piksele stają się czystą czernią.",
-        "Biały punkt robi to samo ze światłami. Gamma zmienia jasność półcieni.",
-        "Histogram pokazuje, gdzie masa tonalna jest stłoczona — tam zwykle brakuje kontrastu."
+        L("Czarny punkt decyduje, które piksele stają się czystą czernią.", "The black point decides which pixels become pure black."),
+        L("Biały punkt robi to samo ze światłami. Gamma zmienia jasność półcieni.", "The white point does the same for highlights. Gamma changes midtone brightness."),
+        L("Histogram pokazuje, gdzie masa tonalna jest stłoczona — tam zwykle brakuje kontrastu.", "The histogram shows where tonal mass is bunched up — that is usually where contrast is missing.")
       ],
-      use: "W praktyce: poziomy naprawiają niedoświetlone lub „płaskie” pliki. W retuszu portretu działaj delikatnie — zbyt agresywne cięcie czerni zabija strukturę skóry.",
-      challenge: "Ustaw czarny punkt na 18, biały na 238 i gamma 1.15. Sprawdź, czy światła nie zostały ucięte, a cień nadal ma detal.",
+      use: L("W praktyce: poziomy naprawiają niedoświetlone lub „płaskie” pliki. W retuszu portretu działaj delikatnie — zbyt agresywne cięcie czerni zabija strukturę skóry.", "In practice: Levels repair underexposed or “flat” files. In portrait retouching, act gently — overly aggressive black clipping kills structure."),
+      challenge: L("Ustaw czarny punkt na 18, biały na 238 i gamma 1.15. Sprawdź, czy światła nie zostały ucięte, a cień nadal ma detal.", "Set the black point to 18, white to 238 and gamma 1.15. Check that highlights are not clipped and the shadow still holds detail."),
       lesson: "c-02"
     },
     color: {
       icon: "palette",
-      label: "Harmonia kolorów",
-      stage: "kolor · paleta",
-      title: "Palety, które wynikają z koła barw",
+      label: L("Harmonia kolorów", "Color harmony"),
+      stage: L("kolor · paleta", "color · palette"),
+      title: L("Palety, które wynikają z koła barw", "Palettes that come from the color wheel"),
       how: [
-        "Komplementarne budują napięcie — używaj ich punktowo, nie na całej scenie.",
-        "Analogiczne dają harmonię, ale potrzebują akcentu, żeby nie były nudne.",
-        "Triadyczne i rozdzielone są bardziej złożone — dobrze działają w ilustracji."
+        L("Komplementarne budują napięcie — używaj ich punktowo, nie na całej scenie.", "Complementary colors build tension — use them as accents, not across the whole scene."),
+        L("Analogiczne dają harmonię, ale potrzebują akcentu, żeby nie były nudne.", "Analogous palettes give harmony but need an accent so they are not boring."),
+        L("Triadyczne i rozdzielone są bardziej złożone — dobrze działają w ilustracji.", "Triadic and split-complementary palettes are more complex — they work well in illustration.")
       ],
-      use: "W praktyce: wybierz kolor bazowy, a potem ogranicz paletę do 4–6 barw. Kliknij próbkę, żeby skopiować HEX i wkleić go do próbek w Photoshopie.",
-      challenge: "Wybierz odcień i zbuduj z niego paletę analogiczną. Dodaj jeden akcent komplementarny. To szkielet spójnej ilustracji.",
+      use: L("W praktyce: wybierz kolor bazowy, a potem ogranicz paletę do 4–6 barw. Kliknij próbkę, żeby skopiować HEX i wkleić go do próbek w Photoshopie.", "In practice: pick a base color, then limit the palette to 4–6 hues. Click a swatch to copy its HEX and paste it into the swatches in Photoshop."),
+      challenge: L("Wybierz odcień i zbuduj z niego paletę analogiczną. Dodaj jeden akcent komplementarny. To szkielet spójnej ilustracji.", "Pick a hue and build an analogous palette from it. Add one complementary accent. That is the skeleton of a coherent illustration."),
       lesson: "c-01"
     },
     brush: {
       icon: "brush",
-      label: "Pędzel cyfrowy",
-      stage: "malowanie · ciśnienie",
-      title: "Kreska, która reaguje na ruch",
+      label: L("Pędzel cyfrowy", "Digital brush"),
+      stage: L("malowanie · ciśnienie", "painting · pressure"),
+      title: L("Kreska, która reaguje na ruch", "A stroke that reacts to movement"),
       how: [
-        "Im wolniejszy ruch, tym gęstsza i ciemniejsza plama — jak przy prawdziwym pędzlu.",
-        "Twarde i miękkie krawędzie budują formę: twarda na styku, miękka w przejściu.",
-        "Symetria przydaje się przy portretach i wzorach, ale nie używaj jej bezmyślnie."
+        L("Im wolniejszy ruch, tym gęstsza i ciemniejsza plama — jak przy prawdziwym pędzlu.", "The slower the movement, the denser and darker the mark — like a real brush."),
+        L("Twarde i miękkie krawędzie budują formę: twarda na styku, miękka w przejściu.", "Hard and soft edges build form: hard at the turn, soft in the transition."),
+        L("Symetria przydaje się przy portretach i wzorach, ale nie używaj jej bezmyślnie.", "Symmetry helps with portraits and patterns, but do not use it mindlessly.")
       ],
-      use: "W praktyce: zacznij od dużych mas, dopiero potem detal. Ten sam pędzel o mniejszym rozmiarze wystarczy do wykończenia.",
-      challenge: "Namaluj kulę jednym pędzlem, bez gumki. Zbuduj światło, cień i refleks wyłącznie naciskiem i kryciem.",
+      use: L("W praktyce: zacznij od dużych mas, dopiero potem detal. Ten sam pędzel o mniejszym rozmiarze wystarczy do wykończenia.", "In practice: start with big masses, detail comes later. The same brush at a smaller size is enough for finishing."),
+      challenge: L("Namaluj kulę jednym pędzlem, bez gumki. Zbuduj światło, cień i refleks wyłącznie naciskiem i kryciem.", "Paint a sphere with a single brush, without an eraser. Build light, shadow and reflection using only pressure and opacity."),
       lesson: "p-01"
     }
   };
@@ -967,15 +968,15 @@
   let practiceTool = "blend";
 
   function renderPractice() {
-    setCrumbs([{ label: "Piaskownica" }]);
+    setCrumbs([{ label: L("Piaskownica", "Sandbox") }]);
     const tool = PRACTICE[practiceTool] || PRACTICE.blend;
     const lesson = lessonById[tool.lesson];
     const course = lesson ? courseById[lesson.courseId] : null;
     viewEl.innerHTML =
       '<div class="page-head">' +
-        "<div><div class=\"eyebrow\" style=\"margin-bottom:14px\">Piaskownica</div>" +
-        "<h1>Zobacz, jak to <em>działa.</em></h1>" +
-        "<p>Cztery narzędzia, które tłumaczą teorię ruchem. Bez tabel i bez zgadywania — ustaw suwak i zobacz efekt.</p></div>" +
+        "<div><div class=\"eyebrow\" style=\"margin-bottom:14px\">" + L("Piaskownica", "Sandbox") + "</div>" +
+        "<h1>" + L("Zobacz, jak to ", "See how it ") + "<em>" + L("działa.", "works.") + "</em></h1>" +
+        "<p>" + L("Cztery narzędzia, które tłumaczą teorię ruchem. Bez tabel i bez zgadywania — ustaw suwak i zobacz efekt.", "Four tools that explain theory through motion. No tables, no guessing — move a slider and see the effect.") + "</p></div>" +
       "</div>" +
       '<div class="tool-tabs">' +
         Object.keys(PRACTICE).map((key) => (
@@ -984,13 +985,13 @@
       "</div>" +
       '<div class="tool-panel">' +
         '<div class="tool-stage">' +
-          '<div class="tool-stage-head"><span><span class="dot"></span>' + tool.stage + "</span><span>interaktywne</span></div>" +
+          '<div class="tool-stage-head"><span><span class="dot"></span>' + tool.stage + "</span><span>" + L("interaktywne", "interactive") + "</span></div>" +
           '<div data-tool="' + practiceTool + '"></div>' +
         "</div>" +
         '<div class="tool-controls">' +
           '<div class="tool-card"><h4>' + tool.title + '</h4><ul class="mini-list">' + tool.how.map((x) => "<li>" + x + "</li>").join("") + "</ul></div>" +
-          '<div class="tool-card"><h4>W praktyce</h4><p>' + tool.use + "</p></div>" +
-          '<div class="tool-card"><h4>Wyzwanie</h4><p>' + tool.challenge + "</p>" +
+          '<div class="tool-card"><h4>' + L("W praktyce", "In practice") + '</h4><p>' + tool.use + "</p></div>" +
+          '<div class="tool-card"><h4>' + L("Wyzwanie", "Challenge") + '</h4><p>' + tool.challenge + "</p>" +
             (lesson ? '<a class="text-link" style="font-size:11.5px" href="#/lesson/' + lesson.id + '">' + course.title + " · " + lesson.title + " " + WI("arrowRight") + "</a>" : "") +
           "</div>" +
         "</div>" +
@@ -1020,21 +1021,21 @@
      ODZNAKI
      ============================================================ */
   function renderBadges() {
-    setCrumbs([{ label: "Odznaki" }]);
+    setCrumbs([{ label: L("Odznaki", "Badges") }]);
     const xp = computeXP();
     const lvl = levelInfo(xp);
     const unlocked = D.achievements.filter((a) => isUnlocked(a));
 
     viewEl.innerHTML =
       '<div class="page-head">' +
-        "<div><div class=\"eyebrow\" style=\"margin-bottom:14px\">Postęp</div>" +
-        "<h1>Odznaki i <em>poziomy.</em></h1>" +
-        "<p>Postęp zapisuje się lokalnie w przeglądarce. Wracasz w każdej chwili — na tym samym urządzeniu.</p></div>" +
-        '<div class="head-actions"><span class="chip">' + unlocked.length + " / " + D.achievements.length + " odznak</span></div>" +
+        "<div><div class=\"eyebrow\" style=\"margin-bottom:14px\">" + L("Postęp", "Progress") + "</div>" +
+        "<h1>" + L("Odznaki i ", "Badges and ") + "<em>" + L("poziomy.", "levels.") + "</em></h1>" +
+        "<p>" + L("Postęp zapisuje się lokalnie w przeglądarce. Wracasz w każdej chwili — na tym samym urządzeniu.", "Progress is saved locally in your browser. You can come back at any time — on the same device.") + "</p></div>" +
+        '<div class="head-actions"><span class="chip">' + unlocked.length + " / " + D.achievements.length + " " + L("odznak", "badges") + "</span></div>" +
       "</div>" +
 
       '<div class="panel" style="margin-bottom:22px">' +
-        '<div class="panel-head"><h3>Drabinka poziomów</h3><span class="panel-link">' + xp + " XP</span></div>" +
+        '<div class="panel-head"><h3>' + L("Drabinka poziomów", "Level ladder") + '</h3><span class="panel-link">' + xp + " XP</span></div>" +
         '<div class="panel-body"><div class="level-ladder">' +
           LEVELS.map((l, i) => {
             const reached = xp >= l.min;
@@ -1057,7 +1058,7 @@
               '<div class="badge-icon">' + WI(open ? a.icon : "lock") + "</div>" +
               "<h3>" + a.title + "</h3>" +
               "<p>" + a.desc + "</p>" +
-              '<div class="badge-state">' + (open ? WI("check") + " Zdobyta" : "Do zdobycia") + "</div>" +
+              '<div class="badge-state">' + (open ? WI("check") + " " + L("Zdobyta", "Earned") : L("Do zdobycia", "To earn")) + "</div>" +
             "</div>"
           );
         }).join("") +
@@ -1068,11 +1069,11 @@
      ROUTER
      ============================================================ */
   function renderNotFound() {
-    setCrumbs([{ label: "Nie znaleziono" }]);
+    setCrumbs([{ label: L("Nie znaleziono", "Not found") }]);
     viewEl.innerHTML =
       '<div class="empty-state" style="margin-top:60px">' + WI("compass") +
-        "<h3>Ten plik jeszcze nie istnieje</h3><p>Wygląda na to, że adres prowadzi donikąd. Wróć do panelu nauki.</p>" +
-        '<a class="btn btn--primary" href="#/dashboard">Wróć do dashboardu</a>' +
+        "<h3>" + L("Ten plik jeszcze nie istnieje", "This file does not exist yet") + "</h3><p>" + L("Wygląda na to, że adres prowadzi donikąd. Wróć do panelu nauki.", "Looks like this address leads nowhere. Go back to the learning panel.") + "</p>" +
+        '<a class="btn btn--primary" href="#/dashboard">' + L("Wróć do dashboardu", "Back to dashboard") + '</a>' +
       "</div>";
   }
 
@@ -1110,18 +1111,18 @@
     updateChrome();
 
     const staticTitles = {
-      dashboard: "Panel nauki — WARSTWA",
-      courses: "Katalog kursów — WARSTWA",
-      practice: "Piaskownica — WARSTWA",
-      badges: "Odznaki — WARSTWA"
+      dashboard: L("Panel nauki — WARSTWA", "Learning panel — WARSTWA"),
+      courses: L("Katalog kursów — WARSTWA", "Course catalog — WARSTWA"),
+      practice: L("Piaskownica — WARSTWA", "Sandbox — WARSTWA"),
+      badges: L("Odznaki — WARSTWA", "Badges — WARSTWA")
     };
     if (staticTitles[route.view]) {
       document.title = staticTitles[route.view];
     } else if (route.view === "path") {
       const path = pathById[route.param];
-      document.title = path ? path.title + " — ścieżka — WARSTWA" : "Nie znaleziono — WARSTWA";
+      document.title = path ? path.title + L(" — ścieżka — WARSTWA", " — track — WARSTWA") : L("Nie znaleziono — WARSTWA", "Not found — WARSTWA");
     } else if (!/^(course|lesson|quiz)$/.test(route.view)) {
-      document.title = "Nie znaleziono — WARSTWA";
+      document.title = L("Nie znaleziono — WARSTWA", "Not found — WARSTWA");
     }
 
     mountTools();
@@ -1152,10 +1153,10 @@
     }
     saveState();
     toast(nowDone
-      ? "+" + lesson.xp + " XP · <strong>" + lesson.title + "</strong> ukończona"
-      : "Cofnięto ukończenie lekcji");
+      ? "+" + lesson.xp + " XP · <strong>" + lesson.title + "</strong> " + L("ukończona", "completed")
+      : L("Cofnięto ukończenie lekcji", "Lesson completion undone"));
     if (nowDone && courseStats(course).done === course.lessonOrder.length) {
-      setTimeout(() => toast("Kurs ukończony: <strong>" + course.title + "</strong>"), 520);
+      setTimeout(() => toast(L("Kurs ukończony: ", "Course completed: ") + "<strong>" + course.title + "</strong>"), 520);
     }
     updateChrome();
     celebrate(beforeAch, beforeLvl);
@@ -1217,14 +1218,14 @@
     D.courses.forEach((c) => {
       const hay = norm(c.title + " " + c.subtitle + " " + c.level);
       if (!q || hay.indexOf(q) !== -1) {
-        items.push({ kind: "Kurs", label: c.title, meta: c.level + " · " + lessonsLabel(c.lessonOrder.length), href: "#/course/" + c.id, icon: "book" });
+        items.push({ kind: L("Kurs", "Course"), label: c.title, meta: c.level + " · " + lessonsLabel(c.lessonOrder.length), href: "#/course/" + c.id, icon: "book" });
       }
     });
     allLessons.forEach((l) => {
       const course = courseById[l.courseId];
       const hay = norm(l.title + " " + l.summary + " " + course.title);
       if (!q || hay.indexOf(q) !== -1) {
-        items.push({ kind: "Lekcja", label: l.title, meta: course.title + " · " + l.minutes + " min", href: "#/lesson/" + l.id, icon: "play" });
+        items.push({ kind: L("Lekcja", "Lesson"), label: l.title, meta: course.title + " · " + l.minutes + " min", href: "#/lesson/" + l.id, icon: "play" });
       }
     });
     return items.slice(0, 18);
@@ -1234,7 +1235,7 @@
     paletteItems = buildPalette(query);
     paletteIndex = 0;
     if (!paletteItems.length) {
-      paletteResults.innerHTML = '<div class="palette-empty">Brak wyników. Spróbuj „retusz”, „światło” albo „maski”.</div>';
+      paletteResults.innerHTML = '<div class="palette-empty">' + L("Brak wyników. Spróbuj „retusz”, „światło” albo „maski”.", "No results. Try “retouch”, “light” or “masks”.") + '</div>';
       return;
     }
     paletteResults.innerHTML = paletteItems.map((item, i) => (

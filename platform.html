@@ -6,6 +6,16 @@
   <title>Platforma — WARSTWA</title>
   <meta name="description" content="Interaktywna platforma nauki Photoshopa i digital paintingu: lekcje, quizy, piaskownica i śledzenie postępów.">
   <meta name="theme-color" content="#08090d">
+  <script>
+    (function () {
+      try {
+        var q = new URLSearchParams(location.search).get("lang");
+        var s = localStorage.getItem("warstwa-lang");
+        var l = q === "en" || q === "pl" ? q : (s === "en" ? "en" : "pl");
+        document.documentElement.lang = l;
+      } catch (e) {}
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -64,6 +74,10 @@
         <div class="crumbs" id="crumbs"></div>
 
         <div class="top-actions">
+          <div class="lang-switch lang-switch--compact" role="group" aria-label="Język / Language">
+            <button class="lang-btn" type="button" data-lang-btn="pl" aria-pressed="false">PL</button>
+            <button class="lang-btn" type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+          </div>
           <button class="search-trigger" type="button" data-action="open-search" aria-label="Szukaj w platformie">
             <span data-icon="search"></span>
             <span>Szukaj…</span>
@@ -101,6 +115,10 @@
   <script src="assets/js/data.js"></script>
   <script src="assets/js/courses-ps.js"></script>
   <script src="assets/js/courses-paint.js"></script>
+  <script src="assets/js/data/en/data.en.js"></script>
+  <script src="assets/js/data/en/courses-ps.en.js"></script>
+  <script src="assets/js/data/en/courses-paint.en.js"></script>
+  <script src="assets/js/i18n.js"></script>
   <script src="assets/js/icons.js"></script>
   <script src="assets/js/tools.js"></script>
   <script src="assets/js/platform.js"></script>

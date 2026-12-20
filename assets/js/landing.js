@@ -1,6 +1,7 @@
 /* WARSTWA — strona główna */
 (function () {
   const D = window.WARSTWA_DATA;
+  const L = window.WL || ((pl) => pl);
   const lessonsLabel = window.WD.lessonsLabel;
   const coursesLabel = window.WD.coursesLabel;
   const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
@@ -33,13 +34,13 @@
   const pathsGrid = document.getElementById("pathsGrid");
   if (pathsGrid) {
     const headings = {
-      photoshop: ['Photoshop <em>w praktyce.</em>', 'Wejdź w ścieżkę'],
-      painting: ['Digital painting <em>od fundamentu.</em>', 'Wejdź w ścieżkę']
+      photoshop: [L('Photoshop <em>w praktyce.</em>', 'Photoshop <em>in practice.</em>'), L('Wejdź w ścieżkę', 'Enter the track')],
+      painting: [L('Digital painting <em>od fundamentu.</em>', 'Digital painting <em>from the ground up.</em>'), L('Wejdź w ścieżkę', 'Enter the track')]
     };
     pathsGrid.innerHTML = D.paths.map(function (path, pi) {
       const courses = getPathCourses(path);
       const count = lessonCount(courses);
-      const h = headings[path.id] || [path.title, "Otwórz ścieżkę"];
+      const h = headings[path.id] || [path.title, L("Otwórz ścieżkę", "Open track")];
       return (
         '<article class="path-card' + (path.id === "painting" ? " path-card--painting" : "") + '">' +
           '<div class="path-num">' + path.label + " · " + coursesLabel(courses.length) + "</div>" +
@@ -82,7 +83,7 @@
             '<div class="course-meta">' +
               "<span>" + window.WI("book") + lessonsLabel(course.lessonOrder.length) + "</span>" +
               "<span>" + window.WI("clock") + course.hours + " h</span>" +
-              '<span class="course-go">Otwórz ' + window.WI("arrowRight") + "</span>" +
+              '<span class="course-go">' + L("Otwórz", "Open") + ' ' + window.WI("arrowRight") + "</span>" +
             "</div>" +
           "</div>" +
         "</a>"
@@ -119,12 +120,12 @@
       const hex = sw.dataset.hex;
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(hex).then(function () {
-          showToast("Skopiowano <strong>" + hex + "</strong>");
+          showToast(L("Skopiowano ", "Copied ") + "<strong>" + hex + "</strong>");
         }).catch(function () {
-          showToast("Kolor: <strong>" + hex + "</strong>");
+          showToast(L("Kolor: ", "Color: ") + "<strong>" + hex + "</strong>");
         });
       } else {
-        showToast("Kolor: <strong>" + hex + "</strong>");
+        showToast(L("Kolor: ", "Color: ") + "<strong>" + hex + "</strong>");
       }
     });
   });

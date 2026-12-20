@@ -2,14 +2,15 @@
    WARSTWA — interaktywne narzędzia (canvas)
    ============================================================ */
 (function () {
+  const L = window.WL || ((pl) => pl);
   const BLEND_MODES = [
-    ["normal", "Normal", "Krycie — nakłada kolor bez mieszania z tłem."],
-    ["multiply", "Multiply", "Ciemno i gęsto — cienie, tekstury, kolorowanie lineartu."],
-    ["screen", "Screen", "Rozjaśnia — światło, mgła, bliki, dym."],
-    ["overlay", "Overlay", "Kontrast — wzmacnia i cienie, i światła. Uniwersalny."],
-    ["soft-light", "Soft Light", "Subtelny kontrast, jak miękkie światło studyjne."],
-    ["difference", "Difference", "Inwersja różnic — efekt graficzny, nie fotograficzny."],
-    ["color-dodge", "Color Dodge", "Bardzo mocne rozjaśnienie — tylko punktowo."]
+    ["normal", "Normal", L("Krycie — nakłada kolor bez mieszania z tłem.", "Opacity — lays color without blending with the background.")],
+    ["multiply", "Multiply", L("Ciemno i gęsto — cienie, tekstury, kolorowanie lineartu.", "Dark and dense — shadows, textures, coloring line art.")],
+    ["screen", "Screen", L("Rozjaśnia — światło, mgła, bliki, dym.", "Brightens — light, fog, glints, smoke.")],
+    ["overlay", "Overlay", L("Kontrast — wzmacnia i cienie, i światła. Uniwersalny.", "Contrast — strengthens both shadows and highlights. Versatile.")],
+    ["soft-light", "Soft Light", L("Subtelny kontrast, jak miękkie światło studyjne.", "Subtle contrast, like soft studio light.")],
+    ["difference", "Difference", L("Inwersja różnic — efekt graficzny, nie fotograficzny.", "Difference inversion — a graphic effect, not a photographic one.")],
+    ["color-dodge", "Color Dodge", L("Bardzo mocne rozjaśnienie — tylko punktowo.", "Very strong brightening — use only as an accent.")]
   ];
 
   const PALETTE = ["#ffb37a", "#f2a3c0", "#9a7bff", "#7ee0c3", "#f4f2ed"];
@@ -210,12 +211,12 @@
     root.innerHTML =
       '<div class="tool-pad">' +
         '<div class="demo-canvas"><canvas class="bt-canvas"></canvas></div>' +
-        '<div class="blend-modes" role="group" aria-label="Tryb mieszania">' +
+        '<div class="blend-modes" role="group" aria-label="' + L("Tryb mieszania", "Blend mode") + '">' +
           BLEND_MODES.map((m, i) => '<button type="button" data-mode="' + m[0] + '"' + (i === 3 ? ' class="is-active"' : "") + '>' + m[1] + "</button>").join("") +
         "</div>" +
         '<div class="demo-readout"><span data-role="desc">' + BLEND_MODES[3][2] + '</span><span class="formula" data-role="formula">overlay</span></div>' +
-        '<div class="control-row" style="margin-top:14px"><label>Krycie warstwy</label><span class="val" data-role="oval">75%</span></div>' +
-        '<input type="range" min="10" max="100" value="75" data-role="opacity" aria-label="Krycie warstwy">' +
+        '<div class="control-row" style="margin-top:14px"><label>' + L("Krycie warstwy", "Layer opacity") + '</label><span class="val" data-role="oval">75%</span></div>' +
+        '<input type="range" min="10" max="100" value="75" data-role="opacity" aria-label="' + L("Krycie warstwy", "Layer opacity") + '">' +
       "</div>";
 
     const canvas = root.querySelector(".bt-canvas");
@@ -279,13 +280,13 @@
       '<div class="tool-pad">' +
         '<div class="demo-canvas"><canvas class="lv-canvas"></canvas></div>' +
         '<canvas class="lv-hist" width="900" height="54" aria-hidden="true"></canvas>' +
-        '<div class="control-row"><label>Czarny punkt</label><span class="val" data-role="bv">0</span></div>' +
-        '<input type="range" min="0" max="110" value="0" data-role="black" aria-label="Czarny punkt">' +
-        '<div class="control-row"><label>Biały punkt</label><span class="val" data-role="wv">255</span></div>' +
-        '<input type="range" min="140" max="255" value="255" data-role="white" aria-label="Biały punkt">' +
-        '<div class="control-row"><label>Gamma (półcienie)</label><span class="val" data-role="gv">1.00</span></div>' +
+        '<div class="control-row"><label>' + L("Czarny punkt", "Black point") + '</label><span class="val" data-role="bv">0</span></div>' +
+        '<input type="range" min="0" max="110" value="0" data-role="black" aria-label="' + L("Czarny punkt", "Black point") + '">' +
+        '<div class="control-row"><label>' + L("Biały punkt", "White point") + '</label><span class="val" data-role="wv">255</span></div>' +
+        '<input type="range" min="140" max="255" value="255" data-role="white" aria-label="' + L("Biały punkt", "White point") + '">' +
+        '<div class="control-row"><label>' + L("Gamma (półcienie)", "Gamma (midtones)") + '</label><span class="val" data-role="gv">1.00</span></div>' +
         '<input type="range" min="40" max="220" value="100" data-role="gamma" aria-label="Gamma">' +
-        '<div class="mode-note" data-role="lvn">Poziomy rozciągają zakres tonalny. Czarne i białe punkty wyznaczają granice, gamma steruje jasnością półcieni.</div>' +
+        '<div class="mode-note" data-role="lvn">' + L("Poziomy rozciągają zakres tonalny. Czarne i białe punkty wyznaczają granice, gamma steruje jasnością półcieni.", "Levels stretch the tonal range. The black and white points set the boundaries, gamma controls midtone brightness.") + '</div>' +
       "</div>";
 
     const canvas = root.querySelector(".lv-canvas");
@@ -377,14 +378,14 @@
       '<div class="tool-pad">' +
         '<div class="color-preview" data-role="preview"></div>' +
         '<div class="demo-readout"><strong data-role="hex">#5b7cfa</strong><span class="formula" data-role="hsl">hsl(228, 94%, 67%)</span></div>' +
-        '<div class="control-row"><label>Odcień (Hue)</label><span class="val" data-role="hv">228°</span></div>' +
-        '<input type="range" min="0" max="360" value="228" data-role="hue" class="hue-range" aria-label="Odcień">' +
-        '<div class="control-row"><label>Nasycenie</label><span class="val" data-role="sv">94%</span></div>' +
-        '<input type="range" min="8" max="100" value="94" data-role="sat" aria-label="Nasycenie">' +
-        '<div class="control-row"><label>Jasność</label><span class="val" data-role="lv">67%</span></div>' +
-        '<input type="range" min="12" max="92" value="67" data-role="light" aria-label="Jasność">' +
+        '<div class="control-row"><label>' + L("Odcień (Hue)", "Hue") + '</label><span class="val" data-role="hv">228°</span></div>' +
+        '<input type="range" min="0" max="360" value="228" data-role="hue" class="hue-range" aria-label="' + L("Odcień", "Hue") + '">' +
+        '<div class="control-row"><label>' + L("Nasycenie", "Saturation") + '</label><span class="val" data-role="sv">94%</span></div>' +
+        '<input type="range" min="8" max="100" value="94" data-role="sat" aria-label="' + L("Nasycenie", "Saturation") + '">' +
+        '<div class="control-row"><label>' + L("Jasność", "Lightness") + '</label><span class="val" data-role="lv">67%</span></div>' +
+        '<input type="range" min="12" max="92" value="67" data-role="light" aria-label="' + L("Jasność", "Lightness") + '">' +
         '<div class="palette-groups" data-role="palettes"></div>' +
-        '<div class="tool-help" data-role="status">Kliknij dowolną próbkę, aby skopiować jej wartość HEX.</div>' +
+        '<div class="tool-help" data-role="status">' + L("Kliknij dowolną próbkę, aby skopiować jej wartość HEX.", "Click any swatch to copy its HEX value.") + '</div>' +
       "</div>";
 
     let hue = 228, sat = 94, light = 67;
@@ -398,22 +399,22 @@
     const lightInput = root.querySelector('[data-role="light"]');
 
     const schemes = [
-      { name: "Komplementarne", offsets: [0, 180] },
-      { name: "Analogiczne", offsets: [-30, -15, 0, 15, 30] },
-      { name: "Triadyczne", offsets: [0, 120, 240] },
-      { name: "Rozdzielone", offsets: [150, 0, 210] }
+      { name: L("Komplementarne", "Complementary"), offsets: [0, 180] },
+      { name: L("Analogiczne", "Analogous"), offsets: [-30, -15, 0, 15, 30] },
+      { name: L("Triadyczne", "Triadic"), offsets: [0, 120, 240] },
+      { name: L("Rozdzielone", "Split-complementary"), offsets: [150, 0, 210] }
     ];
 
     function copyHex(hex) {
       const done = function () {
-        status.textContent = "Skopiowano " + hex + " do schowka.";
+        status.textContent = L("Skopiowano ", "Copied ") + hex + L(" do schowka.", " to clipboard.");
       };
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(hex).then(done).catch(function () {
-          status.textContent = "Skopiuj ręcznie: " + hex;
+          status.textContent = L("Skopiuj ręcznie: ", "Copy manually: ") + hex;
         });
       } else {
-        status.textContent = "Skopiuj ręcznie: " + hex;
+        status.textContent = L("Skopiuj ręcznie: ", "Copy manually: ") + hex;
       }
     }
 
@@ -434,7 +435,7 @@
         return '<div class="palette-group"><span class="pal-label">' + s.name + "</span><div class=\"swatches\">" + s.offsets.map(function (off) {
           const h2 = hue + off;
           const hex = hslToHex(h2, sat, off === 0 ? light : Math.max(24, Math.min(84, light + (off % 40) / 3)));
-          return '<button type="button" class="swatch" data-hex="' + hex + '" style="background:' + hex + '" title="' + hex + '" aria-label="Kolor ' + hex + '"><span class="sw-copy">Kopiuj</span></button>';
+          return '<button type="button" class="swatch" data-hex="' + hex + '" style="background:' + hex + '" title="' + hex + '" aria-label="' + L("Kolor ", "Color ") + hex + '"><span class="sw-copy">' + L("Kopiuj", "Copy") + '</span></button>';
         }).join("") + "</div></div>";
       }).join("");
 
@@ -461,20 +462,20 @@
     root.innerHTML =
       '<div class="tool-pad">' +
         '<div class="brush-toolbar">' +
-          '<div class="brush-colors" role="group" aria-label="Kolor pędzla">' +
-            PALETTE.map(function (c, i) { return '<button type="button" class="brush-color' + (i === 0 ? " is-active" : "") + '" data-color="' + c + '" style="background:' + c + '" aria-label="Kolor ' + c + '"></button>'; }).join("") +
+          '<div class="brush-colors" role="group" aria-label="' + L("Kolor pędzla", "Brush color") + '">' +
+            PALETTE.map(function (c, i) { return '<button type="button" class="brush-color' + (i === 0 ? " is-active" : "") + '" data-color="' + c + '" style="background:' + c + '" aria-label="' + L("Kolor ", "Color ") + c + '"></button>'; }).join("") +
           "</div>" +
-          '<label class="tool-toggle"><input type="checkbox" data-role="symmetry"> Symetria</label>' +
-          '<button type="button" class="btn btn--ghost btn--sm" data-role="clear">Wyczyść</button>' +
+          '<label class="tool-toggle"><input type="checkbox" data-role="symmetry"> ' + L("Symetria", "Symmetry") + '</label>' +
+          '<button type="button" class="btn btn--ghost btn--sm" data-role="clear">' + L("Wyczyść", "Clear") + '</button>' +
         "</div>" +
         '<div class="demo-canvas brush-canvas-wrap"><canvas class="br-canvas"></canvas></div>' +
         '<div class="brush-controls">' +
-          '<div class="control-row"><label>Rozmiar pędzla</label><span class="val" data-role="sizev">46 px</span></div>' +
-          '<input type="range" min="6" max="140" value="46" data-role="size" aria-label="Rozmiar pędzla">' +
+          '<div class="control-row"><label>' + L("Rozmiar pędzla", "Brush size") + '</label><span class="val" data-role="sizev">46 px</span></div>' +
+          '<input type="range" min="6" max="140" value="46" data-role="size" aria-label="' + L("Rozmiar pędzla", "Brush size") + '">' +
           '<div class="control-row"><label>Flow</label><span class="val" data-role="flowv">48%</span></div>' +
           '<input type="range" min="4" max="100" value="48" data-role="flow" aria-label="Flow">' +
         "</div>" +
-        '<div class="tool-help">Naciśnij i przeciągnij po płótnie. Rozmiar i krycie reagują na prędkość ruchu — im wolniej, tym gęstsza plama.</div>' +
+        '<div class="tool-help">' + L("Naciśnij i przeciągnij po płótnie. Rozmiar i krycie reagują na prędkość ruchu — im wolniej, tym gęstsza plama.", "Press and drag on the canvas. Size and opacity react to movement speed — the slower you move, the denser the mark.") + '</div>' +
       "</div>";
 
     const canvas = root.querySelector(".br-canvas");

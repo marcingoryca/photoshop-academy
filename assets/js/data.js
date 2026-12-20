@@ -24,6 +24,7 @@ window.WARSTWA_DATA = {
   ],
 
   courses: [],
+  enCourses: [],
 
   achievements: [
     { id: "first-pixel", title: "Pierwszy piksel", desc: "Ukończ swoją pierwszą lekcję.", icon: "spark" },
@@ -57,8 +58,11 @@ window.WARSTWA_DATA = {
 
   const c = (course) => {
     course.lessonOrder = [];
+    const targetPaths = (window.WIZJA_LANG === "en" && D.enPaths) || D.paths;
+    targetPaths.forEach((path) => { if (path.courses.indexOf(course.id) !== -1) course.path = path.id; });
     course.modules.forEach((m) => m.lessons.forEach((lesson) => course.lessonOrder.push(lesson)));
-    D.courses.push(course);
+    if (window.WIZJA_LANG === "en") D.enCourses.push(course);
+    else D.courses.push(course);
   };
 
   const pl = (n, one, few, many) => {
@@ -69,9 +73,10 @@ window.WARSTWA_DATA = {
     if (mod10 >= 2 && mod10 <= 4 && !(mod100 >= 12 && mod100 <= 14)) return few;
     return many;
   };
-  const lessonsLabel = (n) => n + " " + pl(n, "lekcja", "lekcje", "lekcji");
-  const coursesLabel = (n) => n + " " + pl(n, "kurs", "kursy", "kursów");
-  const questionsLabel = (n) => n + " " + pl(n, "pytanie", "pytania", "pytań");
+  const isEN = () => window.WIZJA_LANG === "en";
+  const lessonsLabel = (n) => n + " " + (isEN() ? (n === 1 ? "lesson" : "lessons") : pl(n, "lekcja", "lekcje", "lekcji"));
+  const coursesLabel = (n) => n + " " + (isEN() ? (n === 1 ? "course" : "courses") : pl(n, "kurs", "kursy", "kursów"));
+  const questionsLabel = (n) => n + " " + (isEN() ? (n === 1 ? "question" : "questions") : pl(n, "pytanie", "pytania", "pytań"));
 
   window.WD = { p, h, lead, list, steps, tip, warn, note, keys, quote, demo, exercise, l, c, pl, lessonsLabel, coursesLabel, questionsLabel };
 })();
